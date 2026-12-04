@@ -1307,29 +1307,46 @@
       document.getElementById('mapPinModal').classList.add('hidden');
     }
 
-    async function searchJapanesePlace() {
+async function searchJapanesePlace() {
       const q = document.getElementById('mapSearchInput').value.trim();
       if (!q) return;
       const box = document.getElementById('mapSearchResults');
       box.classList.remove('hidden');
-      box.innerHTML = '<div class="p-2 text-slate-500">일본 지역 좌표 검색 중...</div>';
+      box.innerHTML = '<div class="p-2 text-slate-500">간사이(오사카·교토·나라) 주변 검색 중...</div>';
 
       try {
-        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q + ' Japan')}&limit=5`);
+        // 오사카·교토·나라 중심 좌표를 가중치로 주는 Photon API 사용
+        const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&lat=34.6937&lon=135.5023&limit=8`;
+        const res = await fetch(url);
         const data = await res.json();
-        if (!data.length) {
-          box.innerHTML = '<div class="p-2 text-slate-500">검색 결과가 없습니다. 영문/일문으로 검색해 보세요.</div>';
+
+        // 일본(JP) 내 장소만 필터링
+        const jpResults = (data.features || []).filter(f => f.properties.countrycode === 'JP');
+
+        if (!jpResults.length) {
+          box.innerHTML = '<div class="p-2 text-slate-500">검색 결과가 없습니다. 영어(예: Ichiran Dotonbori)나 일본어(예: 一蘭 道頓堀)로 검색해 보세요.</div>';
           return;
         }
+
         box.innerHTML = '';
-        data.forEach(item => {
+        jpResults.forEach(item => {
+          const [lng, lat] = item.geometry.coordinates;
+          const props = item.properties;
+          const title = props.name || q;
+          const addr = [props.state, props.city, props.district, props.street].filter(Boolean).join(' ');
+
           const row = document.createElement('div');
-          row.className = 'p-2 border-b border-slate-200 hover:bg-indigo-50 cursor-pointer truncate';
-          row.textContent = item.display_name;
+          row.className = 'p-2 border-b border-slate-200 hover:bg-indigo-50 cursor-pointer';
+          row.innerHTML = `
+            <div class="font-bold text-slate-900 truncate">${escapeHtml(title)}</div>
+            <div class="text-[10px] text-slate-500 truncate">${escapeHtml(addr || '일본')} (${lat.toFixed(4)}, ${lng.toFixed(4)})</div>
+          `;
           row.onclick = () => {
-            document.getElementById('mapPinName').value = q;
-            document.getElementById('mapPinLat').value = parseFloat(item.lat).toFixed(5);
-            document.getElementById('mapPinLng').value = parseFloat(item.lon).toFixed(5);
+            if (!document.getElementById('mapPinName').value.trim()) {
+              document.getElementById('mapPinName').value = title;
+            }
+            document.getElementById('mapPinLat').value = lat.toFixed(6);
+            document.getElementById('mapPinLng').value = lng.toFixed(6);
             box.classList.add('hidden');
           };
           box.appendChild(row);
@@ -1338,7 +1355,6 @@
         box.innerHTML = '<div class="p-2 text-rose-500">검색 실패: 위도/경도를 직접 입력해 주세요.</div>';
       }
     }
-
     function saveMapPin() {
       const editId = document.getElementById('mapEditPinId').value;
       const category = document.getElementById('mapPinCategory').value;
