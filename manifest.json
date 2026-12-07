@@ -1,0 +1,8 @@
+{
+  "name": "오사카·교토·나라 여행일정",
+  "short_name": "일본여행일정",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#0f172a"
+}
