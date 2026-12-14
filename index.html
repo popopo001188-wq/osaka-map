@@ -115,17 +115,16 @@
             4박 5일 · 2인 기준 (2027.01.20 ~ 01.24)
           </span>
           <span id="storageBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">
-            실시간 가계부 & 지도 자동저장
+            실시간 가계부 &amp; 지도 자동저장
           </span>
         </div>
         <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
-          오사카·교토·나라 최종 여행 일정표 & 실시간 가계부
+          오사카·교토·나라 최종 여행 일정표 &amp; 실시간 가계부
         </h1>
       </div>
 
       <!-- 우측 메인 모드 전환 및 액션 버튼 -->
       <div class="no-print flex flex-wrap items-center gap-2">
-        <!-- 핵심: 일정표/가계부 <-> 일차별 지도 전환 스위치 -->
         <div class="inline-flex bg-slate-200/90 p-1 rounded-xl border border-slate-300/70">
           <button id="mainTabSchedule" onclick="switchMainSection('schedule')"
             class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-xs transition-all">
@@ -161,11 +160,7 @@
           <span>일정원복</span>
         </button>
 
-        <button onclick="window.print()"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0f172a] hover:bg-slate-800 text-white shadow-xs transition-all active:scale-95">
-          <span>🖨️</span>
-          <span>인쇄/PDF</span>
-        </button>
+       
       </div>
     </header>
 
@@ -181,18 +176,27 @@
           <div>
             <div class="flex items-center justify-between mb-2.5">
               <span class="text-xs font-bold text-slate-600">총 예상 경비 (2인 예산)</span>
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-500">전체 5일 기준</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-500">일정 + 준비물 합산</span>
             </div>
-            <div class="grid grid-cols-2 gap-3 mb-3">
+            <div class="grid grid-cols-2 gap-3 mb-2.5">
               <div>
                 <div class="text-[11px] font-semibold text-slate-400 mb-0.5">현지 엔화 (JPY) 예상</div>
                 <div id="plannedJPYDisplay" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">0엔</div>
               </div>
               <div>
-                <div class="text-[11px] font-semibold text-slate-400 mb-0.5">사전예약 원화 (KRW) 예상</div>
+                <div class="text-[11px] font-semibold text-slate-400 mb-0.5">사전예약·준비 원화 (KRW) 예상</div>
                 <div id="plannedKRWDisplay" class="text-xl sm:text-2xl font-extrabold text-indigo-600 tracking-tight">0원</div>
-                <div class="text-[10px] text-slate-400 mt-0.5">(항공·숙소·티켓 포함)</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">(항공·숙소·티켓·준비물 포함)</div>
               </div>
+            </div>
+
+            <!-- 전체 원화 환산 예상 총액 -->
+            <div class="flex items-center justify-between bg-indigo-50/80 border border-indigo-200/70 rounded-xl px-3 py-2 mb-3">
+              <div>
+                <div class="text-[11px] font-extrabold text-indigo-900">🇰🇷 예상 경비 원화 환산 총액</div>
+                <div id="plannedRateHint" class="text-[10px] font-semibold text-indigo-600">100엔 = 930원 기준 합산</div>
+              </div>
+              <div id="plannedTotalKRWConverted" class="text-sm sm:text-base font-extrabold text-indigo-700">0원</div>
             </div>
           </div>
 
@@ -215,27 +219,39 @@
 
         <!-- 카드 2: 총 실제 사용 경비 -->
         <div class="lg:col-span-5 bg-[#1e293b] text-white rounded-2xl p-5 shadow-sm print-shadow-none flex flex-col justify-between">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold text-slate-200">총 실제 사용 경비 (실시간 합산)</span>
-            <button onclick="openResetExpenseModal()" class="no-print text-[11px] font-semibold text-slate-400 hover:text-white underline underline-offset-2 transition-colors">
-              실제 지출 초기화
-            </button>
-          </div>
-          <div class="grid grid-cols-2 gap-4 my-1">
-            <div>
-              <div class="text-[11px] font-semibold text-slate-400 mb-0.5">실제 지출 엔화 (JPY)</div>
-              <div id="actualJPYDisplay" class="text-2xl sm:text-[26px] font-extrabold text-emerald-400 tracking-tight">0엔</div>
-              <div id="remainJPYDisplay" class="text-[11px] font-semibold text-emerald-300/90 mt-1">예산 잔액: +0엔</div>
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-slate-200">총 실제 사용 경비 (실시간 합산)</span>
+              <button onclick="openResetExpenseModal()" class="no-print text-[11px] font-semibold text-slate-400 hover:text-white underline underline-offset-2 transition-colors">
+                실제 지출 초기화
+              </button>
             </div>
-            <div>
-              <div class="text-[11px] font-semibold text-slate-400 mb-0.5">실제 지출 원화 (KRW)</div>
-              <div id="actualKRWDisplay" class="text-2xl sm:text-[26px] font-extrabold text-sky-400 tracking-tight">0원</div>
-              <div id="remainKRWDisplay" class="text-[11px] font-semibold text-sky-300/90 mt-1">항공·숙소·사전결제 합산</div>
+            <div class="grid grid-cols-2 gap-4 my-1">
+              <div>
+                <div class="text-[11px] font-semibold text-slate-400 mb-0.5">실제 지출 엔화 (JPY)</div>
+                <div id="actualJPYDisplay" class="text-2xl sm:text-[26px] font-extrabold text-emerald-400 tracking-tight">0엔</div>
+                <div id="remainJPYDisplay" class="text-[11px] font-semibold text-emerald-300/90 mt-1">예산 잔액: +0엔</div>
+              </div>
+              <div>
+                <div class="text-[11px] font-semibold text-slate-400 mb-0.5">실제 지출 원화 (KRW)</div>
+                <div id="actualKRWDisplay" class="text-2xl sm:text-[26px] font-extrabold text-sky-400 tracking-tight">0원</div>
+                <div id="remainKRWDisplay" class="text-[11px] font-semibold text-sky-300/90 mt-1">항공·숙소·사전결제 합산</div>
+              </div>
             </div>
           </div>
-          <p class="text-[11px] text-slate-400 mt-3 leading-relaxed">
-            - 항공권·숙소 결제금액과 아래 표의 '실제 사용 경비' 입력값이 실시간 합산됩니다.
-          </p>
+
+          <div class="mt-3 pt-2.5 border-t border-slate-700/80 space-y-1.5">
+            <div class="flex items-center justify-between bg-slate-800/90 border border-slate-700 rounded-xl px-3.5 py-2">
+              <div>
+                <div class="text-[11px] font-extrabold text-amber-300">🇰🇷 실제 지출 원화 환산 총액 (엔화+원화)</div>
+                <div id="actualTotalDiffDisplay" class="text-[10px] font-semibold text-slate-400">예상 환산 총액 대비 +0원 여유</div>
+              </div>
+              <div id="actualTotalKRWConverted" class="text-base sm:text-lg font-extrabold text-amber-300">0원</div>
+            </div>
+            <p class="text-[10px] text-slate-400 leading-relaxed">
+              • 항공권·숙소 결제금액과 일정표·준비물의 '실제 사용 경비' 입력값이 실시간 합산됩니다.
+            </p>
+          </div>
         </div>
 
         <!-- 카드 3: 일정 체크 -->
@@ -262,40 +278,70 @@
 
       </section>
 
-      <!-- 2-1. 항공권 & 숙소 사전결제 입력 바 -->
+      <!-- 2-1. 카테고리별 예상 경비 vs 실제 지출 비교 요약 바 -->
+      <section class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs print-shadow-none mb-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-slate-900 text-white">
+              카테고리별 지출 비교
+            </span>
+            <span class="text-xs font-bold text-slate-600">
+              식사 · 이동 · 관광 · 쇼핑 · 숙소 · 기타/준비물 예상 vs 실제 합계 (클릭 시 해당 분류 필터)
+            </span>
+          </div>
+          <span class="text-[11px] font-semibold text-slate-400">
+            * 항공권은 [이동], 숙소 예약금은 [숙소], 준비물은 [기타/준비물]에 자동 포함
+          </span>
+        </div>
+        <div id="categorySummaryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+      </section>
+
+      <!-- 2-2. 항공권 & 숙소 사전결제 & 환율 설정 입력 바 -->
       <section class="bg-white rounded-2xl p-4 border border-indigo-200/80 shadow-xs print-shadow-none mb-5">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
           <div class="flex items-center gap-2">
             <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-extrabold bg-indigo-50 text-indigo-700">
-              사전결제 고정비
+              고정비 &amp; 환율
             </span>
             <span class="text-xs font-bold text-slate-700">
-              항공권 &amp; 숙소 예약 금액 입력 (상단 총 예상·실제 원화 경비에 자동 합산)
+              항공권·숙소 금액 및 기준 환율 입력 (상단 원화 환산 총액에 즉시 반영)
             </span>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:w-auto">
-            <div class="flex items-center justify-between sm:justify-start gap-2.5 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 xl:w-auto">
+            <div class="flex items-center justify-between sm:justify-start gap-2 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
               <label for="flightKRWInput" class="text-xs font-extrabold text-slate-700 whitespace-nowrap">
-                ✈️ 항공권 결제 금액 (원)
+                ✈️ 항공권 (원)
               </label>
-              <div class="relative w-36">
+              <div class="relative w-32">
                 <input type="number" id="flightKRWInput" min="0" placeholder="0"
                   oninput="updateFixedKRW('flight', this.value)"
-                  class="w-full text-right text-xs font-extrabold text-indigo-700 bg-white border border-slate-300 rounded-lg pl-2.5 pr-6 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                <span class="absolute right-2.5 top-1.5 text-[11px] font-bold text-slate-400 pointer-events-none">원</span>
+                  class="w-full text-right text-xs font-extrabold text-indigo-700 bg-white border border-slate-300 rounded-lg pl-2 pr-6 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <span class="absolute right-2 top-1.5 text-[11px] font-bold text-slate-400 pointer-events-none">원</span>
               </div>
             </div>
 
-            <div class="flex items-center justify-between sm:justify-start gap-2.5 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+            <div class="flex items-center justify-between sm:justify-start gap-2 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
               <label for="hotelKRWInput" class="text-xs font-extrabold text-slate-700 whitespace-nowrap">
-                🏨 숙소(니폰바시 아트호텔) 결제 금액 (원)
+                🏨 숙소 결제 (원)
               </label>
-              <div class="relative w-36">
+              <div class="relative w-32">
                 <input type="number" id="hotelKRWInput" min="0" placeholder="0"
                   oninput="updateFixedKRW('hotel', this.value)"
-                  class="w-full text-right text-xs font-extrabold text-indigo-700 bg-white border border-slate-300 rounded-lg pl-2.5 pr-6 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                <span class="absolute right-2.5 top-1.5 text-[11px] font-bold text-slate-400 pointer-events-none">원</span>
+                  class="w-full text-right text-xs font-extrabold text-indigo-700 bg-white border border-slate-300 rounded-lg pl-2 pr-6 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <span class="absolute right-2 top-1.5 text-[11px] font-bold text-slate-400 pointer-events-none">원</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-start gap-2 bg-amber-50/70 px-3 py-2 rounded-xl border border-amber-200">
+              <label for="exchangeRateInput" class="text-xs font-extrabold text-amber-900 whitespace-nowrap">
+                💱 100엔당 환율
+              </label>
+              <div class="relative w-28">
+                <input type="number" id="exchangeRateInput" min="1" step="any" placeholder="930"
+                  oninput="updateExchangeRate(this.value)"
+                  class="w-full text-right text-xs font-extrabold text-amber-800 bg-white border border-amber-300 rounded-lg pl-2 pr-6 py-1.5 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <span class="absolute right-2 top-1.5 text-[11px] font-bold text-amber-500 pointer-events-none">원</span>
               </div>
             </div>
           </div>
@@ -386,7 +432,6 @@
     <!-- ========================================================= -->
     <div id="sectionMapView" class="hidden">
       <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-        <!-- 지도 상단 필터 바 -->
         <div class="p-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
           <div id="mapTabBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
           <div class="flex items-center gap-2">
@@ -397,9 +442,7 @@
           </div>
         </div>
 
-        <!-- 지도 + 장소 목록 분할 레이아웃 -->
         <div class="flex flex-col-reverse lg:flex-row h-[72vh] min-h-[540px]">
-          <!-- 왼쪽 장소 리스트 -->
           <div class="w-full lg:w-[370px] h-[46%] lg:h-full bg-slate-50 border-t lg:border-t-0 lg:border-r border-slate-200 flex flex-col">
             <div class="px-4 py-2.5 bg-white border-b border-slate-200 flex items-center justify-between">
               <div id="mapSidebarTitle" class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
@@ -413,7 +456,6 @@
             <div id="mapPlaceList" class="flex-1 overflow-y-auto p-3 space-y-2.5"></div>
           </div>
 
-          <!-- 오른쪽 지도 영역 -->
           <div class="flex-1 h-[54%] lg:h-full relative bg-slate-200">
             <button id="mapVectorToggleBtn" onclick="toggleVectorMapMode()"
               class="absolute top-3 right-3 z-[800] bg-white border border-slate-300 rounded-full px-3 py-1.5 text-xs font-bold text-slate-800 shadow-md flex items-center gap-1.5">
@@ -630,7 +672,7 @@
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 text-center">
       <h3 class="text-base font-extrabold text-slate-900 mb-2">실제 사용 경비를 초기화할까요?</h3>
       <p class="text-xs text-slate-500 mb-5 leading-relaxed">
-        표에 입력하신 모든 실제 지출 엔화/원화 내역이 0으로 초기화됩니다. (항공권·숙소 고정비는 유지됩니다.)
+        일정표 및 준비물 탭에 입력하신 모든 실제 지출 엔화/원화 내역이 0으로 초기화됩니다. (항공권·숙소 고정비는 유지됩니다.)
       </p>
       <div class="flex gap-2">
         <button onclick="closeResetExpenseModal()"
@@ -703,27 +745,27 @@
     };
 
     const DEFAULT_PACKING_LIST = [
-      { id: 'p-1', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '여권 (유효기간 6개월 이상)', qty: '2', note: '사본 포함', checked: false },
-      { id: 'p-2', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '엔화 현금 및 트래블카드', qty: '적당량', note: '', checked: true },
-      { id: 'p-3', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '이티켓 및 숙소 바우처', qty: '1', note: '출력 및 캡처', checked: true },
-      { id: 'p-4', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '유심 (eSIM 또는 물리유심)', qty: '2', note: 'QR 코드 캡처', checked: false },
-      { id: 'p-5', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '주차장 예약하기', qty: '1', note: '12월 06일', checked: false },
-      { id: 'p-6', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '라피트 왕복 예약하기', qty: '2', note: '12월 20일', checked: false },
-      { id: 'p-7', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '가이유칸 예약하기', qty: '2', note: '12월 22일', checked: false },
-      { id: 'p-8', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '오사카패스권', qty: '2', note: '2일차 오사카역/닛폰바시역 발권기 구매', checked: false },
-      { id: 'p-9', category: '필수 서류/ 지갑 / 미리 예약 필요', name: 'Visit Japan Web 등록', qty: '2', note: '출국 1주일 전 입국/세관 QR 캡처', checked: false },
-      { id: 'p-10', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '모바일 교통카드 (ICOCA/Suica)', qty: '2', note: '', checked: false },
-      { id: 'p-11', category: '전자기기', name: '스마트폰 & 충전기', qty: '2세트', note: '', checked: false },
-      { id: 'p-12', category: '전자기기', name: '보조배터리 (10,000mAh)', qty: '1개', note: '면세점구매 (기내 반입 필수)', checked: true },
-      { id: 'p-13', category: '전자기기', name: '돼지코 110V 어댑터', qty: '2개', note: '일본 필수', checked: false },
-      { id: 'p-14', category: '짐싸기', name: '상/하의 및 속옷', qty: '4박 분량', note: '', checked: false },
-      { id: 'p-15', category: '짐싸기', name: '겨울 방한용품 (핫팩/장갑/목도리)', qty: '2인분', note: '교토 아라시야마·나라공원 바람 대비', checked: false },
-      { id: 'p-16', category: '짐싸기', name: '접이식 우산 / 양산', qty: '1', note: '갑작스러운 비 대비', checked: false },
-      { id: 'p-17', category: '짐싸기', name: '기초 화장품 & 선크림', qty: '1', note: '100ml 이하 용기', checked: false },
-      { id: 'p-18', category: '짐싸기', name: '개인 칫솔 / 치약', qty: '2', note: '호텔 어메니티 확인', checked: false },
-      { id: 'p-19', category: '짐싸기', name: '소화제, 정로환, 진통제', qty: '각 1개', note: '', checked: false },
-      { id: 'p-20', category: '짐싸기', name: '대형 반창고 / 밴드', qty: '1팩', note: '발뒤꿈치 보호용', checked: false },
-      { id: 'p-21', category: '짐싸기', name: '동전지갑 & 지퍼백', qty: '2팩', note: '일본 동전 정리 및 영수증 보관용', checked: false }
+      { id: 'p-1', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '여권 (유효기간 6개월 이상)', qty: '2', note: '사본 포함', cost: 0, currency: 'KRW', actual: '', checked: false },
+      { id: 'p-2', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '엔화 현금 및 트래블카드', qty: '적당량', note: '', cost: 0, currency: 'KRW', actual: '', checked: true },
+      { id: 'p-3', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '이티켓 및 숙소 바우처', qty: '1', note: '출력 및 캡처', cost: 0, currency: 'KRW', actual: '', checked: true },
+      { id: 'p-4', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '유심 (eSIM 또는 물리유심)', qty: '2', note: 'QR 코드 캡처', cost: 0, currency: 'KRW', actual: '', checked: false },
+      { id: 'p-5', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '주차장 예약하기', qty: '1', note: '12월 06일', cost: 0, currency: 'KRW', actual: '', checked: false },
+      { id: 'p-6', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '라피트 왕복 예약하기', qty: '2', note: '12월 20일', cost: 0, currency: 'KRW', actual: '', checked: false },
+      { id: 'p-7', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '가이유칸 예약하기', qty: '2', note: '12월 22일', cost: 0, currency: 'KRW', actual: '', checked: false },
+      { id: 'p-8', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '오사카패스권', qty: '2', note: '2일차 오사카역/닛폰바시역 발권기 구매', cost: 1640, currency: 'JPY', actual: '', checked: false },
+      { id: 'p-9', category: '필수 서류/ 지갑 / 미리 예약 필요', name: 'Visit Japan Web 등록', qty: '2', note: '출국 1주일 전 입국/세관 QR 캡처', cost: 0, currency: 'KRW', actual: '', checked: false },
+      { id: 'p-10', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '모바일 교통카드 (ICOCA/Suica)', qty: '2', note: '', cost: 0, currency: 'JPY', actual: '', checked: false },
+      { id: 'p-11', category: '전자기기', name: '스마트폰 & 충전기', qty: '2세트', note: '', cost: 0, currency: 'KRW', actual: '', checked: false },
+      { id: 'p-12', category: '전자기기', name: '보조배터리 (10,000mAh)', qty: '1개', note: '면세점구매 (기내 반입 필수)', cost: 0, currency: 'KRW', actual: '', checked: true },
+      { id: 'p-13', category: '전자기기', name: '돼지코 110V 어댑터', qty: '2개', note: '일본 필수', cost: 0, currency: 'KRW', actual: '', checked: false },
+      { id: 'p-14', category: '짐싸기', name: '상/하의 및 속옷', qty: '4박 분량', note: '', cost: 0, currency: 'KRW', actual: '', checked: false },
+      { id: 'p-15', category: '짐싸기', name: '겨울 방한용품 (핫팩/장갑/목도리)', qty: '2인분', note: '교토 아라시야마·나라공원 바람 대비', cost: 0, currency: 'KRW', actual: '', checked: false },
+      { id: 'p-16', category: '짐싸기', name: '접이식 우산 / 양산', qty: '1', note: '갑작스러운 비 대비', cost: 0, currency: 'KRW', actual: '', checked: false },
+      { id: 'p-17', category: '짐싸기', name: '기초 화장품 & 선크림', qty: '1', note: '100ml 이하 용기', cost: 0, currency: 'KRW', actual: '', checked: false },
+      { id: 'p-18', category: '짐싸기', name: '개인 칫솔 / 치약', qty: '2', note: '호텔 어메니티 확인', cost: 0, currency: 'KRW', actual: '', checked: false },
+      { id: 'p-19', category: '짐싸기', name: '소화제, 정로환, 진통제', qty: '각 1개', note: '', cost: 0, currency: 'KRW', actual: '', checked: false },
+      { id: 'p-20', category: '짐싸기', name: '대형 반창고 / 밴드', qty: '1팩', note: '발뒤꿈치 보호용', cost: 0, currency: 'KRW', actual: '', checked: false },
+      { id: 'p-21', category: '짐싸기', name: '동전지갑 & 지퍼백', qty: '2팩', note: '일본 동전 정리 및 영수증 보관용', cost: 0, currency: 'KRW', actual: '', checked: false }
     ];
 
     const DEFAULT_SHOPPING_LIST = [
@@ -830,9 +872,8 @@
 
       { id: 'mp-17', category: 'Day 5', name: '난카이 난바역 (코인락커)', tag: '보관', memo: '2·3층 코인락커 짐 보관', lat: 34.6644, lng: 135.5015 },
       { id: 'mp-18', category: 'Day 5', name: '난바 파크스 · 난바 시티 · 다카시마야', tag: '점심/쇼핑', memo: '12:20까지 코인락커 짐 회수', lat: 34.6615, lng: 135.5019 },
-      { id: 'mp-19', category: 'Day 5', name: '간사이공항 T1 출국', tag: '귀국', memo: '라피트 12:40 출발 → 15:40 출국', lat: 34.4320, lng: 135.2304 },
-
-         ];
+      { id: 'mp-19', category: 'Day 5', name: '간사이공항 T1 출국', tag: '귀국', memo: '라피트 12:40 출발 → 15:40 출국', lat: 34.4320, lng: 135.2304 }
+    ];
 
     const MAP_TABS = [
       { id: 'ALL', label: '전체 핀', color: '#0f172a', line: false },
@@ -850,13 +891,14 @@
     let exchangedJPY = '';
     let flightKRW = '';
     let hotelKRW = '';
+    let exchangeRate = 930;
     let currentDay = 'ALL';
     let currentCategory = 'ALL';
     let viewMode = 'table';
     let pendingShoppingImageBase64 = '';
 
     // 지도 관련 상태
-    let mainSection = 'schedule'; // 'schedule' or 'map'
+    let mainSection = 'schedule';
     let currentMapTab = 'Day 1';
     let selectedMapPinId = null;
     let isVectorMapMode = false;
@@ -888,6 +930,22 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    function normalizePackingItem(p) {
+      const defMatch = DEFAULT_PACKING_LIST.find(d => d.id === p.id);
+      return {
+        id: p.id || ('p-' + Date.now() + Math.random()),
+        category: p.category || '짐싸기',
+        name: p.name || '',
+        qty: p.qty || '',
+        note: p.note || '',
+        cost: p.cost !== undefined ? Math.max(0, Number(p.cost) || 0) : (defMatch ? defMatch.cost : 0),
+        currency: p.currency || (defMatch ? defMatch.currency : 'KRW'),
+        actual: p.actual !== undefined && p.actual !== '' ? Math.max(0, Number(p.actual)) : '',
+        checked: !!p.checked,
+        custom: !!p.custom
+      };
     }
 
     function normalizeShoppingItem(s) {
@@ -924,9 +982,10 @@
           exchangedJPY = parsed.exchangedJPY ?? '';
           flightKRW = parsed.flightKRW ?? '';
           hotelKRW = parsed.hotelKRW ?? '';
+          exchangeRate = parsed.exchangeRate !== undefined && parsed.exchangeRate !== '' ? Number(parsed.exchangeRate) : 930;
           packingList = (Array.isArray(parsed.packingList) && parsed.packingList.length > 0)
-            ? parsed.packingList
-            : DEFAULT_PACKING_LIST.map(p => ({ ...p }));
+            ? parsed.packingList.map(normalizePackingItem)
+            : DEFAULT_PACKING_LIST.map(normalizePackingItem);
           shoppingList = Array.isArray(parsed.shoppingList)
             ? parsed.shoppingList.map(normalizeShoppingItem)
             : DEFAULT_SHOPPING_LIST.map(normalizeShoppingItem);
@@ -935,13 +994,13 @@
             : DEFAULT_MAP_PINS.map(m => ({ ...m }));
         } else {
           schedule = DEFAULT_SCHEDULE.map(item => ({ ...item }));
-          packingList = DEFAULT_PACKING_LIST.map(p => ({ ...p }));
+          packingList = DEFAULT_PACKING_LIST.map(normalizePackingItem);
           shoppingList = DEFAULT_SHOPPING_LIST.map(normalizeShoppingItem);
           mapPins = DEFAULT_MAP_PINS.map(m => ({ ...m }));
         }
       } catch (e) {
         schedule = DEFAULT_SCHEDULE.map(item => ({ ...item }));
-        packingList = DEFAULT_PACKING_LIST.map(p => ({ ...p }));
+        packingList = DEFAULT_PACKING_LIST.map(normalizePackingItem);
         shoppingList = DEFAULT_SHOPPING_LIST.map(normalizeShoppingItem);
         mapPins = DEFAULT_MAP_PINS.map(m => ({ ...m }));
       }
@@ -952,6 +1011,8 @@
       if (flightInput) flightInput.value = flightKRW !== '' ? flightKRW : '';
       const hotelInput = document.getElementById('hotelKRWInput');
       if (hotelInput) hotelInput.value = hotelKRW !== '' ? hotelKRW : '';
+      const rateInput = document.getElementById('exchangeRateInput');
+      if (rateInput) rateInput.value = exchangeRate || 930;
     }
 
     function saveState() {
@@ -961,6 +1022,7 @@
           exchangedJPY,
           flightKRW,
           hotelKRW,
+          exchangeRate,
           fullSchedule: schedule,
           schedule: schedule.map(({ id, actual, checked }) => ({ id, actual, checked })),
           packingList,
@@ -970,25 +1032,181 @@
         safeSetItem(STORAGE_KEY, JSON.stringify(payload));
       } catch (e) { console.error(e); }
     }
-// 일정(schedule)을 일차(Day 1~5) 및 시간(time) 순으로 자동 정렬하는 함수
-function sortScheduleByTime() {
-  const toMinutes = (timeStr) => {
-    if (!timeStr) return 9999; // 시간 미입력 항목은 맨 뒤로
-    const match = String(timeStr).match(/(\d{1,2})\s*:\s*(\d{2})/);
-    if (!match) return 9999;
-    return parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
-  };
 
-  schedule.sort((a, b) => {
-    // 1순위: 'Day 1', 'Day 2' 등 일차 순서 유지
-    const dayA = parseInt(String(a.day).replace(/\D/g, ''), 10) || 0;
-    const dayB = parseInt(String(b.day).replace(/\D/g, ''), 10) || 0;
-    if (dayA !== dayB) return dayA - dayB;
+    function sortScheduleByTime() {
+      const toMinutes = (timeStr) => {
+        if (!timeStr) return 9999;
+        const match = String(timeStr).match(/(\d{1,2})\s*:\s*(\d{2})/);
+        if (!match) return 9999;
+        return parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
+      };
 
-    // 2순위: 같은 일차 내에서 시작 시간 오름차순 정렬
-    return toMinutes(a.time) - toMinutes(b.time);
-  });
-}
+      schedule.sort((a, b) => {
+        const dayA = parseInt(String(a.day).replace(/\D/g, ''), 10) || 0;
+        const dayB = parseInt(String(b.day).replace(/\D/g, ''), 10) || 0;
+        if (dayA !== dayB) return dayA - dayB;
+        return toMinutes(a.time) - toMinutes(b.time);
+      });
+    }
+
+    /* =========================================================
+       카테고리별(식사·이동·관광·쇼핑·숙소·기타) 예상 vs 실제 요약 바 렌더링
+       ========================================================= */
+    function renderCategorySummaryBar() {
+      const grid = document.getElementById('categorySummaryGrid');
+      if (!grid) return;
+
+      const rate = (Number(exchangeRate) > 0) ? Number(exchangeRate) : 930;
+      const fixedFlight = Number(flightKRW) || 0;
+      const fixedHotel = Number(hotelKRW) || 0;
+
+      const metaList = [
+        { key: '식사', label: '식사', icon: '🍜', bg: 'bg-amber-50/70', border: 'border-amber-200/80', text: 'text-amber-800', bar: 'bg-amber-500', filterCat: '식사' },
+        { key: '이동', label: '이동 (항공포함)', icon: '🚆', bg: 'bg-sky-50/70', border: 'border-sky-200/80', text: 'text-sky-800', bar: 'bg-sky-500', filterCat: '이동' },
+        { key: '관광', label: '관광', icon: '⛩️', bg: 'bg-emerald-50/70', border: 'border-emerald-200/80', text: 'text-emerald-800', bar: 'bg-emerald-500', filterCat: '관광' },
+        { key: '쇼핑', label: '쇼핑', icon: '🛍️', bg: 'bg-pink-50/70', border: 'border-pink-200/80', text: 'text-pink-800', bar: 'bg-pink-500', filterCat: '쇼핑' },
+        { key: '숙소', label: '숙소 (예약포함)', icon: '🏨', bg: 'bg-purple-50/70', border: 'border-purple-200/80', text: 'text-purple-800', bar: 'bg-purple-500', filterCat: '숙소' },
+        { key: '기타', label: '기타 / 준비물', icon: '🎒', bg: 'bg-slate-50', border: 'border-slate-200', text: 'text-slate-800', bar: 'bg-slate-600', filterCat: '기타' }
+      ];
+
+      const totals = {};
+      metaList.forEach(m => {
+        totals[m.key] = { pJPY: 0, pKRW: 0, aJPY: 0, aKRW: 0 };
+      });
+
+      // 사전결제 고정비 합산 (항공 -> 이동, 숙소 -> 숙소)
+      totals['이동'].pKRW += fixedFlight;
+      totals['이동'].aKRW += fixedFlight;
+      totals['숙소'].pKRW += fixedHotel;
+      totals['숙소'].aKRW += fixedHotel;
+
+      // 일정표 합산
+      schedule.forEach(item => {
+        const k = totals[item.category] ? item.category : '기타';
+        if (item.currency === 'KRW') {
+          totals[k].pKRW += Number(item.cost) || 0;
+          totals[k].aKRW += Number(item.actual) || 0;
+        } else {
+          totals[k].pJPY += Number(item.cost) || 0;
+          totals[k].aJPY += Number(item.actual) || 0;
+        }
+      });
+
+      // 준비물 합산 -> 기타 / 준비물
+      packingList.forEach(item => {
+        if (item.currency === 'JPY') {
+          totals['기타'].pJPY += Number(item.cost) || 0;
+          totals['기타'].aJPY += Number(item.actual) || 0;
+        } else {
+          totals['기타'].pKRW += Number(item.cost) || 0;
+          totals['기타'].aKRW += Number(item.actual) || 0;
+        }
+      });
+
+      const formatMoneyPair = (jpy, krw) => {
+        const parts = [];
+        if (jpy > 0) parts.push(`${formatNumber(jpy)}엔`);
+        if (krw > 0) parts.push(`${formatNumber(krw)}원`);
+        return parts.length > 0 ? parts.join(' + ') : '0원';
+      };
+
+      grid.innerHTML = metaList.map(m => {
+        const t = totals[m.key];
+        const plannedConv = Math.round(t.pKRW + (t.pJPY * rate / 100));
+        const actualConv = Math.round(t.aKRW + (t.aJPY * rate / 100));
+        const ratio = plannedConv > 0 ? Math.min(100, Math.round((actualConv / plannedConv) * 100)) : (actualConv > 0 ? 100 : 0);
+        const isOver = actualConv > plannedConv && plannedConv > 0;
+        const isSelected = currentCategory === m.filterCat && currentDay !== 'PACKING' && currentDay !== 'SHOPPING';
+
+        return `
+          <button type="button" onclick="quickFilterByCategory('${m.filterCat}')"
+            class="text-left rounded-xl p-3 border transition-all hover:shadow-xs ${m.bg} ${isSelected ? 'ring-2 ring-indigo-600 border-indigo-500' : m.border}">
+            <div class="flex items-center justify-between gap-1 mb-1.5">
+              <span class="text-xs font-extrabold ${m.text} flex items-center gap-1 truncate">
+                <span>${m.icon}</span><span>${m.label}</span>
+              </span>
+              <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded ${isOver ? 'bg-rose-100 text-rose-700' : 'bg-white/80 text-slate-500'}">
+                ${plannedConv > 0 ? `${Math.round((actualConv / plannedConv) * 100)}%` : '-'}
+              </span>
+            </div>
+            <div class="space-y-0.5 text-[11px]">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-slate-400 font-semibold">예상</span>
+                <span class="font-bold text-slate-700 truncate">${formatMoneyPair(t.pJPY, t.pKRW)}</span>
+              </div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-slate-400 font-semibold">실제</span>
+                <span class="font-extrabold ${isOver ? 'text-rose-600' : 'text-emerald-700'} truncate">${formatMoneyPair(t.aJPY, t.aKRW)}</span>
+              </div>
+            </div>
+            <div class="w-full bg-white/90 h-1.5 rounded-full mt-2 overflow-hidden border border-slate-200/60">
+              <div class="${isOver ? 'bg-rose-500' : m.bar} h-1.5 rounded-full transition-all duration-300" style="width: ${ratio}%"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function quickFilterByCategory(cat) {
+      if (currentDay === 'PACKING' || currentDay === 'SHOPPING') {
+        setDayFilter('ALL');
+      }
+      const nextCat = (currentCategory === cat) ? 'ALL' : cat;
+      currentCategory = nextCat;
+      const sel = document.getElementById('categoryFilter');
+      if (sel) sel.value = nextCat;
+      renderCategorySummaryBar();
+      renderSchedule();
+    }
+
+    /* =========================================================
+       일차별(Day 1~5) 경비 소계 계산 및 헤더 UI 갱신
+       ========================================================= */
+    function getDaySubtotal(dayKey) {
+      let pJPY = 0, pKRW = 0, aJPY = 0, aKRW = 0;
+      schedule.forEach(item => {
+        if (item.day !== dayKey) return;
+        const matchCat = currentCategory === 'ALL' || item.category === currentCategory;
+        if (!matchCat) return;
+        if (item.currency === 'KRW') {
+          pKRW += Number(item.cost) || 0;
+          aKRW += Number(item.actual) || 0;
+        } else {
+          pJPY += Number(item.cost) || 0;
+          aJPY += Number(item.actual) || 0;
+        }
+      });
+      return { pJPY, pKRW, aJPY, aKRW };
+    }
+
+    function formatDaySubtotalBadgeHTML(dayKey) {
+      const { pJPY, pKRW, aJPY, aKRW } = getDaySubtotal(dayKey);
+      const pParts = [];
+      if (pJPY > 0) pParts.push(`${formatNumber(pJPY)}엔`);
+      if (pKRW > 0) pParts.push(`${formatNumber(pKRW)}원`);
+      const pText = pParts.length > 0 ? pParts.join(' + ') : '0엔';
+
+      const aParts = [];
+      if (aJPY > 0) aParts.push(`${formatNumber(aJPY)}엔`);
+      if (aKRW > 0) aParts.push(`${formatNumber(aKRW)}원`);
+      const aText = aParts.length > 0 ? aParts.join(' + ') : '0엔';
+
+      return `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800/95 text-slate-200 border border-slate-600/80">
+          <span class="text-slate-400">예상</span>
+          <span class="text-white font-extrabold">${pText}</span>
+          <span class="text-slate-600">|</span>
+          <span class="text-emerald-300">실제</span>
+          <span class="text-emerald-400 font-extrabold">${aText}</span>
+        </span>
+      `;
+    }
+
+    function updateDaySubtotalUI(dayKey) {
+      const el = document.getElementById(`day-subtotal-${dayKey}`);
+      if (el) el.innerHTML = formatDaySubtotalBadgeHTML(dayKey);
+    }
+
     /* =========================================================
        상단 메인 섹션 전환 (일정표 & 가계부 <-> 일차별 지도)
        ========================================================= */
@@ -1380,7 +1598,7 @@ function sortScheduleByTime() {
     }
 
     /* =========================================================
-       기존 일정표 / 가계부 / 준비물 / 쇼핑목록 함수
+       일정표 / 가계부 / 준비물 / 쇼핑목록 함수
        ========================================================= */
     function updateExchangedJPY(val) {
       exchangedJPY = val === '' ? '' : Math.max(0, Number(val));
@@ -1393,6 +1611,13 @@ function sortScheduleByTime() {
       const cleanVal = val === '' ? '' : Math.max(0, Number(val));
       if (type === 'flight') flightKRW = cleanVal;
       if (type === 'hotel') hotelKRW = cleanVal;
+      saveState();
+      updateSummary();
+    }
+
+    function updateExchangeRate(val) {
+      const parsed = Number(val);
+      exchangeRate = (val === '' || isNaN(parsed) || parsed <= 0) ? 930 : parsed;
       saveState();
       updateSummary();
     }
@@ -1411,6 +1636,7 @@ function sortScheduleByTime() {
       const fixedFlight = Number(flightKRW) || 0;
       const fixedHotel = Number(hotelKRW) || 0;
       const fixedTotalKRW = fixedFlight + fixedHotel;
+      const rate = (Number(exchangeRate) > 0) ? Number(exchangeRate) : 930;
 
       let plannedJPY = 0;
       let plannedKRW = fixedTotalKRW;
@@ -1418,6 +1644,7 @@ function sortScheduleByTime() {
       let actualKRW = fixedTotalKRW;
       let checkedCount = 0;
 
+      // 1. 일정표 경비 합산
       schedule.forEach(item => {
         if (item.currency === 'KRW') {
           plannedKRW += Number(item.cost) || 0;
@@ -1429,11 +1656,28 @@ function sortScheduleByTime() {
         if (item.checked) checkedCount++;
       });
 
+      // 2. 준비물 경비 합산
+      packingList.forEach(item => {
+        if (item.currency === 'JPY') {
+          plannedJPY += Number(item.cost) || 0;
+          actualJPY += Number(item.actual) || 0;
+        } else {
+          plannedKRW += Number(item.cost) || 0;
+          actualKRW += Number(item.actual) || 0;
+        }
+      });
+
       const remainJPY = plannedJPY - actualJPY;
       const remainKRW = plannedKRW - actualKRW;
 
+      const plannedTotalConvertedKRW = Math.round(plannedKRW + (plannedJPY * rate / 100));
+      const actualTotalConvertedKRW = Math.round(actualKRW + (actualJPY * rate / 100));
+      const convertedDiff = plannedTotalConvertedKRW - actualTotalConvertedKRW;
+
       document.getElementById('plannedJPYDisplay').textContent = `${formatNumber(plannedJPY)}엔`;
       document.getElementById('plannedKRWDisplay').textContent = `${formatNumber(plannedKRW)}원`;
+      document.getElementById('plannedRateHint').textContent = `100엔 = ${formatNumber(rate)}원 기준 합산`;
+      document.getElementById('plannedTotalKRWConverted').textContent = `${formatNumber(plannedTotalConvertedKRW)}원`;
 
       document.getElementById('actualJPYDisplay').textContent = `${formatNumber(actualJPY)}엔`;
       const remJPYEl = document.getElementById('remainJPYDisplay');
@@ -1470,12 +1714,26 @@ function sortScheduleByTime() {
         ? 'text-[11px] font-semibold text-sky-300/90 mt-1'
         : 'text-[11px] font-semibold text-rose-400 mt-1';
 
+      document.getElementById('actualTotalKRWConverted').textContent = `${formatNumber(actualTotalConvertedKRW)}원`;
+      const diffEl = document.getElementById('actualTotalDiffDisplay');
+      if (diffEl) {
+        diffEl.textContent = convertedDiff >= 0
+          ? `예상 환산 총액 대비 +${formatNumber(convertedDiff)}원 여유`
+          : `예상 환산 총액 대비 ${formatNumber(Math.abs(convertedDiff))}원 초과`;
+        diffEl.className = convertedDiff >= 0
+          ? 'text-[10px] font-semibold text-emerald-300/90'
+          : 'text-[10px] font-semibold text-rose-400';
+      }
+
       const total = schedule.length;
       const pct = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
       document.getElementById('checkedCountDisplay').textContent = checkedCount;
       document.getElementById('totalCountDisplay').textContent = `/ ${total}`;
       document.getElementById('checkPercentBadge').textContent = `${pct}%`;
       document.getElementById('checkProgressBar').style.width = `${pct}%`;
+
+      // 카테고리별 지출 요약 바 실시간 갱신
+      renderCategorySummaryBar();
     }
 
     function insertTagSnippet(type) {
@@ -1629,9 +1887,10 @@ function sortScheduleByTime() {
           tbodyHTML += `
             <tr class="bg-[#1e293b] text-white">
               <td colspan="6" class="px-4 py-2.5 text-xs sm:text-[13px] font-extrabold tracking-tight">
-                <div class="flex items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                   <span>${DAY_HEADERS[dayKey]}</span>
-                  <div class="flex items-center gap-1.5">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span id="day-subtotal-${dayKey}">${formatDaySubtotalBadgeHTML(dayKey)}</span>
                     <button onclick="openDayOnMap('${dayKey}')"
                       class="no-print inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500/25 hover:bg-emerald-500/40 text-emerald-200 border border-emerald-400/40 transition-all">
                       <span>🗺️</span>
@@ -1756,9 +2015,10 @@ function sortScheduleByTime() {
           });
 
           group.innerHTML = `
-            <div class="bg-[#1e293b] text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-between gap-2">
+            <div class="bg-[#1e293b] text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-between gap-2">
               <span>${DAY_HEADERS[dayKey]}</span>
-              <div class="flex items-center gap-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span id="day-subtotal-${dayKey}">${formatDaySubtotalBadgeHTML(dayKey)}</span>
                 <button onclick="openDayOnMap('${dayKey}')"
                   class="no-print inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500/25 text-emerald-200 border border-emerald-400/40">🗺️ 지도</button>
                 <button onclick="openScheduleModal(null, '${dayKey}')"
@@ -1779,7 +2039,9 @@ function sortScheduleByTime() {
       switchMainSection('map');
     }
 
-    /* 준비물 체크리스트 */
+    /* =========================================================
+       준비물 체크리스트 (예상 경비 & 실제 사용 경비 포함)
+       ========================================================= */
     function updatePackingField(id, field, value) {
       const item = packingList.find(p => p.id === id);
       if (!item) return;
@@ -1787,10 +2049,60 @@ function sortScheduleByTime() {
       saveState();
     }
 
+    function updatePackingCost(id, field, val) {
+      const item = packingList.find(p => p.id === id);
+      if (!item) return;
+      if (field === 'cost') {
+        item.cost = val === '' ? 0 : Math.max(0, Number(val));
+      } else if (field === 'actual') {
+        item.actual = val === '' ? '' : Math.max(0, Number(val));
+      }
+      saveState();
+      updateSummary();
+      recalcPackingHeaderUI();
+    }
+
+    function updatePackingCurrency(id, currency) {
+      const item = packingList.find(p => p.id === id);
+      if (!item) return;
+      item.currency = currency;
+      saveState();
+      updateSummary();
+      renderSchedule();
+    }
+
+    function recalcPackingHeaderUI() {
+      let pKRW = 0, pJPY = 0, aKRW = 0, aJPY = 0;
+      packingList.forEach(p => {
+        if (p.currency === 'JPY') {
+          pJPY += Number(p.cost) || 0;
+          aJPY += Number(p.actual) || 0;
+        } else {
+          pKRW += Number(p.cost) || 0;
+          aKRW += Number(p.actual) || 0;
+        }
+      });
+      const pEl = document.getElementById('packTotalPlannedText');
+      if (pEl) pEl.textContent = `${formatNumber(pKRW)}원 / ${formatNumber(pJPY)}엔`;
+      const aEl = document.getElementById('packTotalActualText');
+      if (aEl) aEl.textContent = `${formatNumber(aKRW)}원 / ${formatNumber(aJPY)}엔`;
+    }
+
     function renderPackingChecklist(wrapper) {
       const doneCount = packingList.filter(p => p.checked).length;
       const totalCount = packingList.length;
       const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+
+      let pKRW = 0, pJPY = 0, aKRW = 0, aJPY = 0;
+      packingList.forEach(p => {
+        if (p.currency === 'JPY') {
+          pJPY += Number(p.cost) || 0;
+          aJPY += Number(p.actual) || 0;
+        } else {
+          pKRW += Number(p.cost) || 0;
+          aKRW += Number(p.actual) || 0;
+        }
+      });
 
       const categories = ['필수 서류/ 지갑 / 미리 예약 필요', '전자기기', '짐싸기'];
       packingList.forEach(item => { if (!categories.includes(item.category)) categories.push(item.category); });
@@ -1802,13 +2114,16 @@ function sortScheduleByTime() {
 
         rowsHTML += `
           <tr class="bg-rose-50/90 border-y border-rose-200/80">
-            <td colspan="5" class="px-4 py-2.5 text-xs sm:text-[13px] font-extrabold text-rose-800">
+            <td colspan="7" class="px-4 py-2.5 text-xs sm:text-[13px] font-extrabold text-rose-800">
               📌 ${cat} <span class="text-[11px] font-semibold text-rose-500 ml-1">(${catItems.filter(i => i.checked).length}/${catItems.length})</span>
             </td>
           </tr>
         `;
 
         catItems.forEach(item => {
+          const isJPY = item.currency === 'JPY';
+          const unitLabel = isJPY ? '엔' : '원';
+
           rowsHTML += `
             <tr class="border-b border-slate-100 hover:bg-slate-50/90 transition-colors ${item.checked ? 'bg-slate-50/60' : ''}">
               <td class="py-2.5 px-3 text-center w-12">
@@ -1816,20 +2131,45 @@ function sortScheduleByTime() {
                   class="w-4 h-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500 cursor-pointer">
               </td>
               <td onclick="togglePackingItem('${item.id}')"
-                class="py-2.5 px-3 text-xs sm:text-[13px] font-extrabold cursor-pointer ${item.checked ? 'line-through text-slate-400' : 'text-slate-900'}">
+                class="py-2.5 px-3 text-xs sm:text-[13px] font-extrabold cursor-pointer min-w-[160px] ${item.checked ? 'line-through text-slate-400' : 'text-slate-900'}">
                 ${escapeHtml(item.name)}
               </td>
-              <td class="py-2 px-3 text-center w-32">
+              <td class="py-2 px-3 text-center w-28">
                 <input type="text" value="${escapeHtml(item.qty || '')}" placeholder="수량 입력"
                   oninput="updatePackingField('${item.id}', 'qty', this.value)"
                   class="w-24 text-center text-xs font-bold text-slate-700 bg-slate-50/80 hover:bg-white focus:bg-white border border-slate-200 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-rose-500">
               </td>
-              <td onclick="togglePackingItem('${item.id}')" class="py-2.5 px-3 text-center w-24 whitespace-nowrap cursor-pointer">
+              <td onclick="togglePackingItem('${item.id}')" class="py-2.5 px-3 text-center w-20 whitespace-nowrap cursor-pointer">
                 ${item.checked
                   ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-700">완료</span>'
                   : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500">미완료</span>'}
               </td>
-              <td class="py-2 px-3 text-xs text-slate-600">
+              <td class="py-2 px-3 text-right w-44 whitespace-nowrap">
+                <div class="inline-flex items-center gap-1">
+                  <select onchange="updatePackingCurrency('${item.id}', this.value)"
+                    class="text-[11px] font-extrabold rounded-lg border border-slate-200 bg-slate-50 px-1.5 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                    <option value="KRW" ${!isJPY ? 'selected' : ''}>원</option>
+                    <option value="JPY" ${isJPY ? 'selected' : ''}>엔</option>
+                  </select>
+                  <div class="relative w-28">
+                    <input type="number" min="0" placeholder="0"
+                      value="${item.cost > 0 ? item.cost : ''}"
+                      oninput="updatePackingCost('${item.id}', 'cost', this.value)"
+                      class="w-full text-right text-xs font-extrabold ${isJPY ? 'text-slate-900' : 'text-indigo-600'} bg-slate-50/70 hover:bg-white focus:bg-white border border-slate-200 rounded-lg pl-2 pr-5 py-1.5 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                    <span class="absolute right-2 top-1.5 text-[11px] font-bold text-slate-400 pointer-events-none">${unitLabel}</span>
+                  </div>
+                </div>
+              </td>
+              <td class="py-2 px-3 text-right w-36 whitespace-nowrap">
+                <div class="relative inline-block w-32">
+                  <input type="number" min="0" placeholder="0"
+                    value="${item.actual !== '' ? item.actual : ''}"
+                    oninput="updatePackingCost('${item.id}', 'actual', this.value)"
+                    class="w-full text-right text-xs font-bold text-emerald-800 bg-emerald-50/40 hover:bg-white focus:bg-white border border-slate-200 rounded-lg pl-2 pr-6 py-1.5 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                  <span class="absolute right-2 top-1.5 text-[11px] font-bold text-slate-400 pointer-events-none">${unitLabel}</span>
+                </div>
+              </td>
+              <td class="py-2 px-3 text-xs text-slate-600 min-w-[160px]">
                 <div class="flex items-center justify-between gap-2">
                   <input type="text" value="${escapeHtml(item.note || '')}" placeholder="비고/메모 입력"
                     oninput="updatePackingField('${item.id}', 'note', this.value)"
@@ -1845,20 +2185,25 @@ function sortScheduleByTime() {
       const container = document.createElement('div');
       container.className = 'space-y-4';
       container.innerHTML = `
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div>
             <h2 class="text-base sm:text-lg font-extrabold text-rose-600 flex items-center gap-2">
               <span>🧳 짐 싸기 &amp; 필수 준비물 체크리스트 (Packing Checklist)</span>
             </h2>
-            <p class="text-xs text-slate-500 mt-0.5">수량 칸과 비고 칸을 눌러 언제든 직접 수정할 수 있으며, 항목명을 누르면 완료 체크됩니다.</p>
+            <p class="text-xs text-slate-500 mt-0.5">예상 경비와 실제 사용 경비를 입력하면 상단 총 예상·실제 경비에 실시간으로 자동 합산됩니다.</p>
           </div>
-          <div class="flex items-center gap-3 shrink-0">
-            <div class="text-right">
-              <div class="text-[11px] font-bold text-slate-400">완료 현황</div>
-              <div class="text-sm font-extrabold text-rose-600">완료: ${doneCount} / ${totalCount}개 (${pct}%)</div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div class="bg-rose-50 border border-rose-200/80 px-3 py-1.5 rounded-xl text-right">
+              <div class="text-[10px] font-bold text-rose-700">준비물 예상 합계</div>
+              <div id="packTotalPlannedText" class="text-xs sm:text-sm font-extrabold text-rose-900">${formatNumber(pKRW)}원 / ${formatNumber(pJPY)}엔</div>
             </div>
-            <div class="w-24 bg-slate-100 h-2.5 rounded-full overflow-hidden">
-              <div class="bg-rose-500 h-2.5 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+            <div class="bg-emerald-50 border border-emerald-200/80 px-3 py-1.5 rounded-xl text-right">
+              <div class="text-[10px] font-bold text-emerald-700">준비물 실제 지출</div>
+              <div id="packTotalActualText" class="text-xs sm:text-sm font-extrabold text-emerald-800">${formatNumber(aKRW)}원 / ${formatNumber(aJPY)}엔</div>
+            </div>
+            <div class="text-right pl-1">
+              <div class="text-[10px] font-bold text-slate-400">완료 현황</div>
+              <div class="text-xs sm:text-sm font-extrabold text-rose-600">${doneCount}/${totalCount} (${pct}%)</div>
             </div>
           </div>
         </div>
@@ -1869,8 +2214,10 @@ function sortScheduleByTime() {
               <tr class="bg-rose-300/35 border-b border-rose-200 text-[11px] font-extrabold text-rose-900">
                 <th class="py-3 px-3 text-center w-12">체크</th>
                 <th class="py-3 px-3">준비물 항목</th>
-                <th class="py-3 px-3 text-center w-32">수량 / 메모 (수정가능)</th>
-                <th class="py-3 px-3 text-center w-24">챙김 여부</th>
+                <th class="py-3 px-3 text-center w-28">수량 / 메모</th>
+                <th class="py-3 px-3 text-center w-20">챙김 여부</th>
+                <th class="py-3 px-3 text-right w-44">예상 경비</th>
+                <th class="py-3 px-3 text-right w-36">실제 사용 경비</th>
                 <th class="py-3 px-3">비고 (수정가능)</th>
               </tr>
             </thead>
@@ -1880,14 +2227,22 @@ function sortScheduleByTime() {
 
         <div class="no-print bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs">
           <div class="text-xs font-extrabold text-slate-700 mb-2.5">+ 새 준비물 직접 추가하기</div>
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-            <select id="newPackCategory" class="sm:col-span-3 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700">
-              <option value="필수 서류/ 지갑 / 미리 예약 필요">필수 서류/ 지갑 / 미리 예약 필요</option>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+            <select id="newPackCategory" class="sm:col-span-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-700">
+              <option value="필수 서류/ 지갑 / 미리 예약 필요">필수 서류/예약</option>
               <option value="전자기기">전자기기</option>
               <option value="짐싸기" selected>짐싸기</option>
             </select>
-            <input type="text" id="newPackName" placeholder="준비물 이름 (예: 여분 보조가방)" class="sm:col-span-4 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
-            <input type="text" id="newPackQty" placeholder="수량/메모 (예: 1개)" class="sm:col-span-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+            <input type="text" id="newPackName" placeholder="준비물 이름 (예: 여분 보조가방)" class="sm:col-span-3 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+            <input type="text" id="newPackQty" placeholder="수량 (예: 1개)" class="sm:col-span-1 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs">
+            <div class="sm:col-span-2 flex gap-1">
+              <select id="newPackCurrency" class="bg-slate-50 border border-slate-200 rounded-xl px-1.5 py-2 text-xs font-bold text-slate-700">
+                <option value="KRW">원</option>
+                <option value="JPY">엔</option>
+              </select>
+              <input type="number" min="0" id="newPackCost" placeholder="예상경비" class="w-full text-right bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold">
+            </div>
+            <input type="number" min="0" id="newPackActual" placeholder="실제경비" class="sm:col-span-1 text-right bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold">
             <input type="text" id="newPackNote" placeholder="비고" class="sm:col-span-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
             <button onclick="addPackingItem()" class="sm:col-span-1 bg-rose-600 hover:bg-rose-700 text-white rounded-xl px-3 py-2 text-xs font-extrabold">추가</button>
           </div>
@@ -2174,7 +2529,7 @@ function sortScheduleByTime() {
                 class="no-print inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition-all">
                 <span>✨</span><span>돈키호테 추천 20종 일괄 담기</span>
               </button>
-              <button type="button" onclick="currentMapTab='SHOP'; switchMainSection('map');"
+              <button type="button" onclick="currentMapTab='ALL'; switchMainSection('map');"
                 class="no-print inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-purple-100 hover:bg-purple-200 text-purple-900 border border-purple-300 transition-all">
                 <span>🗺️</span><span>쇼핑 스팟 지도 보기</span>
               </button>
@@ -2265,10 +2620,26 @@ function sortScheduleByTime() {
       const cat = document.getElementById('newPackCategory').value;
       const name = document.getElementById('newPackName').value.trim();
       const qty = document.getElementById('newPackQty').value.trim();
+      const currency = document.getElementById('newPackCurrency').value;
+      const costVal = document.getElementById('newPackCost').value;
+      const actualVal = document.getElementById('newPackActual').value;
       const note = document.getElementById('newPackNote').value.trim();
       if (!name) { showToast('준비물 이름을 입력해 주세요.'); return; }
-      packingList.push({ id: 'p-custom-' + Date.now(), category: cat, name, qty: qty || '1', note, checked: false, custom: true });
+
+      packingList.push({
+        id: 'p-custom-' + Date.now(),
+        category: cat,
+        name,
+        qty: qty || '1',
+        note,
+        cost: costVal === '' ? 0 : Math.max(0, Number(costVal)),
+        currency: currency || 'KRW',
+        actual: actualVal === '' ? '' : Math.max(0, Number(actualVal)),
+        checked: false,
+        custom: true
+      });
       saveState();
+      updateSummary();
       renderSchedule();
       showToast('새 준비물이 추가되었습니다.');
     }
@@ -2276,6 +2647,7 @@ function sortScheduleByTime() {
     function deletePackingItem(id) {
       packingList = packingList.filter(p => p.id !== id);
       saveState();
+      updateSummary();
       renderSchedule();
       showToast('준비물이 삭제되었습니다.');
     }
@@ -2296,6 +2668,7 @@ function sortScheduleByTime() {
       item.actual = value === '' ? '' : Math.max(0, Number(value));
       saveState();
       updateSummary();
+      updateDaySubtotalUI(item.day);
     }
 
     function setDayFilter(day) {
@@ -2313,10 +2686,15 @@ function sortScheduleByTime() {
       });
       const catWrapper = document.getElementById('categoryFilterWrapper');
       if (catWrapper) catWrapper.style.display = (day === 'PACKING' || day === 'SHOPPING') ? 'none' : 'flex';
+      renderCategorySummaryBar();
       renderSchedule();
     }
 
-    function setCategoryFilter(cat) { currentCategory = cat; renderSchedule(); }
+    function setCategoryFilter(cat) {
+      currentCategory = cat;
+      renderCategorySummaryBar();
+      renderSchedule();
+    }
 
     function setViewMode(mode) {
       viewMode = mode;
@@ -2344,11 +2722,12 @@ function sortScheduleByTime() {
     function closeResetExpenseModal() { document.getElementById('resetModal').classList.add('hidden'); }
     function confirmResetExpenses() {
       schedule.forEach(item => { item.actual = ''; });
+      packingList.forEach(item => { item.actual = ''; });
       saveState();
       closeResetExpenseModal();
       updateSummary();
       renderSchedule();
-      showToast('실제 사용 경비가 초기화되었습니다.');
+      showToast('일정표 및 준비물의 실제 사용 경비가 초기화되었습니다.');
     }
 
     function backupJSON() {
@@ -2357,6 +2736,7 @@ function sortScheduleByTime() {
         exchangedJPY,
         flightKRW,
         hotelKRW,
+        exchangeRate,
         fullSchedule: schedule,
         data: schedule.map(({ id, actual, checked }) => ({ id, actual, checked })),
         packingList,
@@ -2407,7 +2787,12 @@ function sortScheduleByTime() {
             const hotelInput = document.getElementById('hotelKRWInput');
             if (hotelInput) hotelInput.value = hotelKRW !== '' ? hotelKRW : '';
           }
-          if (Array.isArray(parsed.packingList)) packingList = parsed.packingList;
+          if (parsed.exchangeRate !== undefined) {
+            exchangeRate = Number(parsed.exchangeRate) || 930;
+            const rateInput = document.getElementById('exchangeRateInput');
+            if (rateInput) rateInput.value = exchangeRate;
+          }
+          if (Array.isArray(parsed.packingList)) packingList = parsed.packingList.map(normalizePackingItem);
           if (Array.isArray(parsed.shoppingList)) shoppingList = parsed.shoppingList.map(normalizeShoppingItem);
           if (Array.isArray(parsed.mapPins)) mapPins = parsed.mapPins;
 
@@ -2430,8 +2815,8 @@ function sortScheduleByTime() {
       renderSchedule();
     });
     if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js');
-}
+      navigator.serviceWorker.register('./sw.js');
+    }
   </script>
 </body>
 </html>
