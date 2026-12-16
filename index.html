@@ -95,6 +95,13 @@
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
     }
 
+    /* 접이식 긴급 메모 */
+    .emergency-memo > summary { list-style: none; }
+    .emergency-memo > summary::-webkit-details-marker { display: none; }
+    .emergency-memo .marker-open { display: none; }
+    .emergency-memo[open] .marker-open { display: inline; }
+    .emergency-memo[open] .marker-closed { display: none; }
+
     @media print {
       body { background-color: #ffffff !important; }
       .no-print { display: none !important; }
@@ -116,6 +123,9 @@
           </span>
           <span id="storageBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">
             실시간 가계부 &amp; 지도 자동저장
+          </span>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500">
+            v2 · 2026-12-16 갱신
           </span>
         </div>
         <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
@@ -154,15 +164,62 @@
           <input type="file" id="restoreFileInput" accept=".json" class="hidden" onchange="restoreJSON(event)">
         </label>
 
+        <button onclick="exportRecordToClipboard()" title="가계부 지출·체크·환전액 기록을 JSON 텍스트로 복사"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-2xs transition-all active:scale-95">
+          <span>📋</span>
+          <span>기록 내보내기</span>
+        </button>
+
+        <button onclick="openImportRecordModal()" title="복사해 둔 JSON 텍스트를 붙여넣어 복원"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-2xs transition-all active:scale-95">
+          <span>📄</span>
+          <span>기록 불러오기</span>
+        </button>
+
         <button onclick="openResetScheduleModal()"
           class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold bg-white hover:bg-rose-50 text-slate-500 hover:text-rose-600 border border-slate-200 shadow-2xs transition-all active:scale-95">
           <span>↺</span>
           <span>일정원복</span>
         </button>
-
-       
       </div>
     </header>
+
+    <!-- 1-1. 공항·숙소·면세 긴급 메모 (접이식) -->
+    <section class="bg-white rounded-2xl border border-rose-200 shadow-xs print-shadow-none mb-5 overflow-hidden">
+      <details class="emergency-memo group">
+        <summary class="cursor-pointer px-4 py-3 bg-rose-50/80 hover:bg-rose-50 flex items-center justify-between gap-2">
+          <span class="flex flex-wrap items-center gap-2 text-xs sm:text-[13px] font-extrabold text-rose-900">
+            <span>🚨</span>
+            <span>공항 · 숙소 · 면세 긴급 메모</span>
+            <span class="text-[10px] font-bold text-rose-700 bg-white/90 border border-rose-200 px-1.5 py-0.5 rounded">눌러서 펼치기</span>
+          </span>
+          <span class="text-rose-500 text-xs font-extrabold marker-closed">▼</span>
+          <span class="text-rose-500 text-xs font-extrabold marker-open">▲</span>
+        </summary>
+        <div class="px-4 py-3 grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[11px] sm:text-xs text-slate-700 leading-relaxed">
+          <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
+            <div class="font-extrabold text-slate-900 mb-1">✈️ 항공</div>
+            <div>제주항공 <strong>7C1393</strong> (예약 <strong>R9RF5F</strong>)</div>
+            <div>출국 1/20 <strong>14:10</strong> (인천 T1) · 귀국 1/24 <strong>15:40 → 18:05</strong></div>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
+            <div class="font-extrabold text-slate-900 mb-1">🅿️ 주차 (발렛)</div>
+            <div>인천공항 T1 공식 발렛 <strong>902097592868</strong> (레이 EV <strong>48머2865</strong>)</div>
+            <div>맡김 <strong>단기 B1 A구역 15</strong> · 정산 <strong>B3 A32 정산소</strong> (약 32,500원 후불)</div>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
+            <div class="font-extrabold text-slate-900 mb-1">🏨 숙소</div>
+            <div>니혼바시 아트호텔 (4박 연박)</div>
+            <div>닛폰바시역 <strong>6번/10번 출구</strong></div>
+          </div>
+          <div class="rounded-xl border border-rose-200 bg-rose-50/60 p-3">
+            <div class="font-extrabold text-rose-900 mb-1">🧴 면세 주의</div>
+            <div>어반디케이 세팅 스프레이(118ml) 보안봉투(STEB) — <strong>오사카 도착 전 개봉 금지</strong></div>
+            <div>보조배터리는 <strong>기내 반입</strong></div>
+          </div>
+        </div>
+      </details>
+    </section>
 
     <!-- ========================================================= -->
     <!-- SECTION A: 기존 일정표 & 실시간 가계부 영역 -->
@@ -707,6 +764,30 @@
     </div>
   </div>
 
+  <!-- 기록 불러오기(붙여넣기) 모달 -->
+  <div id="importRecordModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+        <h3 class="text-base font-extrabold text-slate-900">📄 기록 불러오기</h3>
+        <button onclick="closeImportRecordModal()" class="text-slate-400 hover:text-slate-700 font-bold px-2">✕</button>
+      </div>
+      <p class="text-[11px] text-slate-500 leading-relaxed mb-2">
+        내보낸 JSON 텍스트를 아래에 붙여넣고 [불러오기]를 누르면 가계부 지출·체크·환전액 기록이 복원됩니다.
+      </p>
+      <textarea id="importRecordTextarea" rows="7" placeholder='{ "exchangedJPY": 102000, "fullSchedule": [ ... ] }'
+        class="w-full text-[11px] font-mono text-slate-700 bg-slate-50 border border-slate-200 rounded-xl p-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+      <div class="flex flex-wrap items-center gap-2 mt-3">
+        <button onclick="pasteFromClipboardIntoImport()"
+          class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">클립보드에서 붙여넣기</button>
+        <div class="flex-1"></div>
+        <button onclick="closeImportRecordModal()"
+          class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-600">취소</button>
+        <button onclick="confirmImportRecord()"
+          class="px-4 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white">불러오기</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 토스트 알림 -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="bg-[#0f172a] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
@@ -748,13 +829,13 @@
       { id: 'p-1', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '여권 (유효기간 6개월 이상)', qty: '2', note: '사본 포함', cost: 0, currency: 'KRW', actual: '', checked: false },
       { id: 'p-2', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '엔화 현금 및 트래블카드', qty: '적당량', note: '', cost: 0, currency: 'KRW', actual: '', checked: true },
       { id: 'p-3', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '이티켓 및 숙소 바우처', qty: '1', note: '출력 및 캡처', cost: 0, currency: 'KRW', actual: '', checked: true },
-      { id: 'p-4', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '유심 (eSIM 또는 물리유심)', qty: '2', note: 'QR 코드 캡처', cost: 0, currency: 'KRW', actual: '', checked: false },
-      { id: 'p-5', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '주차장 예약하기', qty: '1', note: '12월 06일', cost: 0, currency: 'KRW', actual: '', checked: false },
-      { id: 'p-6', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '라피트 왕복 예약하기', qty: '2', note: '12월 20일', cost: 0, currency: 'KRW', actual: '', checked: false },
+      { id: 'p-4', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '유심/eSIM (와그 5일 무제한)', qty: '2', note: '와그 구매 완료 · 출국 전날 QR 등록', cost: 0, currency: 'KRW', actual: '', checked: true },
+      { id: 'p-5', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '인천공항 T1 공식 발렛 주차', qty: '1', note: '예약번호 902097592868 · 레이 EV 48머2865 · 단기 B1 A구역 15', cost: 0, currency: 'KRW', actual: '', checked: false },
+      { id: 'p-6', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '라피트 왕복 예약하기', qty: '2', note: '12월 26일 이후 (유효기간 30일 · T2 리무진버스와 비교 후 결정)', cost: 0, currency: 'KRW', actual: '', checked: false },
       { id: 'p-7', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '가이유칸 예약하기', qty: '2', note: '12월 22일', cost: 0, currency: 'KRW', actual: '', checked: false },
       { id: 'p-8', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '오사카패스권', qty: '2', note: '2일차 오사카역/닛폰바시역 발권기 구매', cost: 1640, currency: 'JPY', actual: '', checked: false },
       { id: 'p-9', category: '필수 서류/ 지갑 / 미리 예약 필요', name: 'Visit Japan Web 등록', qty: '2', note: '출국 1주일 전 입국/세관 QR 캡처', cost: 0, currency: 'KRW', actual: '', checked: false },
-      { id: 'p-10', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '모바일 교통카드 (ICOCA/Suica)', qty: '2', note: '', cost: 0, currency: 'JPY', actual: '', checked: false },
+      { id: 'p-10', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '실물 ICOCA 카드 구매 (현금만 가능, 1인 2,000엔~)', qty: '2인', note: '갤럭시라 모바일 ICOCA 발급 불가', cost: 4000, currency: 'JPY', actual: '', checked: false },
       { id: 'p-11', category: '전자기기', name: '스마트폰 & 충전기', qty: '2세트', note: '', cost: 0, currency: 'KRW', actual: '', checked: false },
       { id: 'p-12', category: '전자기기', name: '보조배터리 (10,000mAh)', qty: '1개', note: '면세점구매 (기내 반입 필수)', cost: 0, currency: 'KRW', actual: '', checked: true },
       { id: 'p-13', category: '전자기기', name: '돼지코 110V 어댑터', qty: '2개', note: '일본 필수', cost: 0, currency: 'KRW', actual: '', checked: false },
@@ -799,8 +880,8 @@
 
     const DEFAULT_SCHEDULE = [
       // DAY 1
-      { id: 'd1-1', day: 'Day 1', time: '10:00 AM', category: '이동', title: '인천공항 T1 출발', transport: '자차 · 1시간', routeHtml: '인천공항 T1 이동 (주차장 예약 12/06 확인) <span class="tip-pill tip-rose">장기주차장 혼잡 시 셔틀 이용</span>', cost: 0, currency: 'KRW', prebooked: false, actual: '', checked: false },
-      { id: 'd1-2', day: 'Day 1', time: '2:10 PM', category: '이동', title: '인천공항 T1 출국', transport: '항공 · 1시간50분', routeHtml: '인천공항 주차비 32,000원 (사전예약/원화)', cost: 32000, currency: 'KRW', prebooked: true, actual: '', checked: false },
+      { id: 'd1-1', day: 'Day 1', time: '10:00 AM', category: '이동', title: '인천공항 T1 도착 · 발렛 맡기기', transport: '자차 · 1시간', routeHtml: '인천공항 T1 공식 발렛 → <strong>단기주차장 B1 A구역 15</strong>에 차 맡김 <span class="tip-pill tip-green">예약 902097592868 · 레이 EV 48머2865</span>', cost: 0, currency: 'KRW', prebooked: true, actual: '', checked: false },
+      { id: 'd1-2', day: 'Day 1', time: '2:10 PM', category: '이동', title: '인천공항 T1 출국', transport: '항공 · 1시간50분', routeHtml: '제주항공 7C1393 · 14:10 출국 / 발렛 주차비 <strong>약 32,500원 후불</strong> (B3 A32 정산소)', cost: 32500, currency: 'KRW', prebooked: true, actual: '', checked: false },
       { id: 'd1-3', day: 'Day 1', time: '4:00 PM', category: '이동', title: '간사이공항 T2 입국', transport: '무료셔틀버스 · 10분', routeHtml: 'T2 나와서 바로 앞 셔틀 탑승 → <strong>에어로플라자(T1)</strong> 이동', cost: 0, currency: 'JPY', prebooked: false, actual: '', checked: false },
       { id: 'd1-4', day: 'Day 1', time: '5:00 PM', category: '이동', title: '난카이 난바역 이동', transport: '난카이 라피트 · 40분', routeHtml: '공항 2층 구름다리 건너 <span class="line-badge line-nankai">난카이 개찰구 직결</span> → <strong>라피트 탑승(지정석)</strong> <span class="tip-pill tip-rose">타면 안 됨: 일반 공항급행 승강장 혼동 주의</span>', cost: 24000, currency: 'KRW', prebooked: true, actual: '', checked: false },
       { id: 'd1-5', day: 'Day 1', time: '5:50 PM', category: '숙소', title: '니폰바시 아트호텔 체크인', transport: '도보/전철 · 15-20분', routeHtml: '난바역 하차 후 도보 15분 또는 난바역 → <span class="line-badge line-sennichimae">센니치마에선(분홍색)</span> 1정거장 → <strong>닛폰바시역(6번/10번 출구)</strong> <span class="tip-pill tip-rose">타면 안 됨: 한큐/천리추오 직통열차 오탑승 주의</span>', cost: 700, currency: 'JPY', prebooked: false, actual: '', checked: false },
@@ -813,7 +894,7 @@
       { id: 'd2-3', day: 'Day 2', time: '10:00 AM', category: '관광', title: '가이유칸(해유관) & 덴포잔', transport: '관광 · -', routeHtml: '대기 많고 시간대별 입장 제한 있음 / 방문 시간대 지정한 E티켓 예매하기 <span class="tip-pill tip-rose">12/22 예약하기</span>', cost: 54000, currency: 'KRW', prebooked: true, actual: '', checked: false },
       { id: 'd2-4', day: 'Day 2', time: '12:30 PM', category: '식사', title: '점심 (덴포잔 마켓플레이스)', transport: '식사 · -', routeHtml: '덴포잔 마켓플레이스 내 식당가 / 나니와 쿠이신보 요코초 식사', cost: 5000, currency: 'JPY', prebooked: false, actual: '', checked: false },
       { id: 'd2-5', day: 'Day 2', time: '1:30 PM', category: '이동', title: '우메다역 이동', transport: '도보/전철 · 5분/25분', routeHtml: '오사카코역(<span class="line-badge line-chuo">주오선(초록색)</span> 이코마/나카라이/가타노시방면/6정거장) → 혼마치역(<span class="line-badge line-midosuji">미도스지선(빨간색)</span> 신오사카/센리추오방면/2정거장) → <strong>우메다역 하차</strong>', cost: 580, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      { id: 'd2-6', day: 'Day 2', time: '2:00 PM', category: '관광', title: '우메다 관광 & 쇼핑', transport: '관광 · -', routeHtml: '한큐백화점, 헵파이브(HEP FIVE), 그랜드프론트 오사카, 공중정원 등 우메다 일대 쇼핑', cost: 10000, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      { id: 'd2-6', day: 'Day 2', time: '2:00 PM', category: '쇼핑', title: '우메다 실내 쇼핑', transport: '쇼핑 · -', routeHtml: '한큐백화점, 헵파이브(HEP FIVE), 그랜드프론트 오사카 등 우메다 일대 실내 쇼핑', cost: 10000, currency: 'JPY', prebooked: false, actual: '', checked: false },
       { id: 'd2-7', day: 'Day 2', time: '5:30 PM', category: '이동', title: '신세카이 이동', transport: '전철 · 13분', routeHtml: '우메다역(<span class="line-badge line-midosuji">미도스지선(빨간색)</span> 덴노지/나카모즈방면/6정거장) → <strong>도부쓰엔마에역 하차(1번/5번)</strong> 또는 사카이스지선 에비스초역 하차 <span class="tip-pill tip-rose">타면 안 됨: 나카쓰/신오사카 종착 열차 탑승 금지</span> (쇼핑 짐이 많다면 우메다에서 바로 닛폰바시 숙소 복귀도 추천)', cost: 480, currency: 'JPY', prebooked: false, actual: '', checked: false },
       { id: 'd2-8', day: 'Day 2', time: '6:00 PM', category: '식사', title: '저녁 (신세카이 명물 쿠시카츠)', transport: '식사 · -', routeHtml: '다루마, 야에카츠 등 쿠시카츠 맛집 (현금 결제 위주 상점 많음)', cost: 10000, currency: 'JPY', prebooked: false, actual: '', checked: false },
       { id: 'd2-9', day: 'Day 2', time: '8:30 PM', category: '숙소', title: '니폰바시 아트호텔 복귀', transport: '도보/전철 · 8분/4분', routeHtml: '도부쓰엔마에역 또는 에비스초역(<span class="line-badge line-sakaisuji">사카이스지선(갈색)</span> 덴진바시스지로쿠초메/기타센리방면/1정거장(에비스초) 또는 2정거장(도부쓰엔마에역)) → <strong>닛폰바시역 하차</strong>(6번/10번출구 나와 도보 7-8분 / 도보 이동시 20분)', cost: 380, currency: 'JPY', prebooked: false, actual: '', checked: false },
@@ -857,7 +938,7 @@
 
       { id: 'mp-5', category: 'Day 2', name: '구로몬 시장', tag: '아침', memo: '길거리 음식 및 아침 식사', lat: 34.6655, lng: 135.5063 },
       { id: 'mp-6', category: 'Day 2', name: '오사카 가이유칸 & 덴포잔', tag: '관광', memo: '해유관 관람 및 마켓플레이스 점심', lat: 34.6545, lng: 135.4290 },
-      { id: 'mp-7', category: 'Day 2', name: '우메다역 (한큐·헵파이브·공중정원)', tag: '쇼핑/야경', memo: '우메다 일대 쇼핑 및 전망대', lat: 34.7040, lng: 135.4983 },
+      { id: 'mp-7', category: 'Day 2', name: '우메다역 (한큐백화점·헵파이브·그랜드프론트)', tag: '쇼핑', memo: '우메다 일대 실내 쇼핑 (백화점·쇼핑몰)', lat: 34.7040, lng: 135.4983 },
       { id: 'mp-8', category: 'Day 2', name: '신세카이 (쿠시카츠)', tag: '저녁', memo: '다루마, 야에카츠 등 쿠시카츠 저녁', lat: 34.6525, lng: 135.5063 },
 
       { id: 'mp-9', category: 'Day 3', name: '아라시야마 (도게츠교·치쿠린)', tag: '관광', memo: '대나무숲 및 노노미야 신사 산책', lat: 35.0116, lng: 135.6777 },
@@ -884,11 +965,36 @@
       { id: 'Day 5', label: 'Day 5', color: '#7c3aed', line: true }
     ];
 
+    /* ---------------------------------------------------------
+       저장된 기록(지출·체크)은 그대로 두고, 바뀐 일정/준비물 문구만
+       기본값에 맞춰 갱신하는 마이그레이션
+       (DATA_VERSION을 올리면 MIGRATION_FIELDS 목록만큼 다시 적용)
+       --------------------------------------------------------- */
+    const DATA_VERSION = 2;
+    const DEFAULT_EXCHANGED_JPY = 102000;
+    const MIGRATION_FIELDS = {
+      schedule: {
+        'd1-1': ['title', 'transport', 'routeHtml', 'prebooked'],
+        'd1-2': ['routeHtml', 'cost'],
+        'd2-6': ['title', 'category', 'transport', 'routeHtml']
+      },
+      packing: {
+        'p-4': ['name', 'note', 'checked'],
+        'p-5': ['name', 'note'],
+        'p-6': ['note'],
+        'p-10': ['name', 'qty', 'note', 'cost', 'currency']
+      },
+      pins: {
+        'mp-7': ['name', 'tag', 'memo']
+      }
+    };
+
     let schedule = [];
     let packingList = [];
     let shoppingList = [];
     let mapPins = [];
-    let exchangedJPY = '';
+    let exchangedJPY = DEFAULT_EXCHANGED_JPY;
+    let exchangedJPYEdited = false;
     let flightKRW = '';
     let hotelKRW = '';
     let exchangeRate = 930;
@@ -965,11 +1071,45 @@
       };
     }
 
+    function applyDataMigrations(savedVersion) {
+      if (Number(savedVersion) >= DATA_VERSION) return false;
+      const patchList = (list, defaults, fieldMap) => {
+        Object.keys(fieldMap).forEach((id) => {
+          const item = list.find((x) => x.id === id);
+          const def = defaults.find((x) => x.id === id);
+          if (!item || !def) return;
+          fieldMap[id].forEach((field) => { item[field] = def[field]; });
+        });
+      };
+      patchList(schedule, DEFAULT_SCHEDULE, MIGRATION_FIELDS.schedule);
+      patchList(packingList, DEFAULT_PACKING_LIST, MIGRATION_FIELDS.packing);
+      patchList(mapPins, DEFAULT_MAP_PINS, MIGRATION_FIELDS.pins);
+      return true;
+    }
+
+    function calcPackingTotals() {
+      const totals = { pKRW: 0, pJPY: 0, aKRW: 0, aJPY: 0 };
+      packingList.forEach((p) => {
+        const planned = Number(p.cost) || 0;
+        const actual = Number(p.actual) || 0;
+        if (p.currency === 'JPY') {
+          totals.pJPY += planned;
+          totals.aJPY += actual;
+        } else {
+          totals.pKRW += planned;
+          totals.aKRW += actual;
+        }
+      });
+      return totals;
+    }
+
     function loadState() {
+      let savedVersion = 0;
       try {
         const raw = safeGetItem(STORAGE_KEY) || safeGetItem('osaka_kyoto_nara_final_2027_v7') || safeGetItem('osaka_kyoto_nara_final_2027_v6');
         if (raw) {
           const parsed = JSON.parse(raw);
+          savedVersion = Number(parsed.dataVersion) || 0;
           if (Array.isArray(parsed.fullSchedule) && parsed.fullSchedule.length > 0) {
             schedule = parsed.fullSchedule;
           } else {
@@ -979,7 +1119,12 @@
               return saved ? { ...defItem, actual: saved.actual ?? '', checked: !!saved.checked } : { ...defItem };
             });
           }
-          exchangedJPY = parsed.exchangedJPY ?? '';
+          exchangedJPYEdited = parsed.exchangedJPYEdited === true;
+          const savedExchanged = parsed.exchangedJPY;
+          const hasSavedExchanged = savedExchanged !== undefined && savedExchanged !== null && String(savedExchanged).trim() !== '';
+          exchangedJPY = exchangedJPYEdited
+            ? (hasSavedExchanged ? savedExchanged : '')
+            : (hasSavedExchanged ? savedExchanged : DEFAULT_EXCHANGED_JPY);
           flightKRW = parsed.flightKRW ?? '';
           hotelKRW = parsed.hotelKRW ?? '';
           exchangeRate = parsed.exchangeRate !== undefined && parsed.exchangeRate !== '' ? Number(parsed.exchangeRate) : 930;
@@ -1005,6 +1150,8 @@
         mapPins = DEFAULT_MAP_PINS.map(m => ({ ...m }));
       }
 
+      if (applyDataMigrations(savedVersion)) saveState();
+
       const exInput = document.getElementById('exchangedJPYInput');
       if (exInput) exInput.value = exchangedJPY !== '' ? exchangedJPY : '';
       const flightInput = document.getElementById('flightKRWInput');
@@ -1019,7 +1166,9 @@
       try {
         sortScheduleByTime();
         const payload = {
+          dataVersion: DATA_VERSION,
           exchangedJPY,
+          exchangedJPYEdited,
           flightKRW,
           hotelKRW,
           exchangeRate,
@@ -1310,7 +1459,7 @@
       filtered.forEach((pin, idx) => {
         const pMeta = getMapTabMeta(pin.category);
         const badge = pMeta.icon ? pMeta.icon : (idx + 1);
-        const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pin.name + ' 일본')}&center=${pin.lat},${pin.lng}`;
+        const gmapUrl = getGmapUrl(pin.name);
         const isSel = selectedMapPinId === pin.id;
 
         const card = document.createElement('div');
@@ -1331,7 +1480,7 @@
             <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md shrink-0">${escapeHtml(pin.tag || pMeta.label)}</span>
           </div>
           <div class="mt-2.5 pt-2 border-t border-dashed border-slate-200 flex items-center justify-between">
-            <a href="${gmapUrl}" target="_blank" class="text-[11px] font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md">🧭 구글 지도 길찾기</a>
+            <a href="${gmapUrl}" target="_blank" rel="noopener" class="text-[11px] font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md">📍 구글맵 열기</a>
             <div class="flex gap-1">
               <button onclick="openMapEditModal('${pin.id}')" class="text-[11px] font-bold text-slate-500 hover:text-slate-900 bg-slate-100 px-2 py-0.5 rounded">수정</button>
               <button onclick="deleteMapPin('${pin.id}')" class="text-[11px] font-bold text-slate-400 hover:text-rose-600 bg-slate-100 px-2 py-0.5 rounded">삭제</button>
@@ -1366,14 +1515,14 @@
             iconAnchor: [14, 14]
           });
 
-          const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pin.name)}&center=${lat},${lng}`;
+          const gmapUrl = getGmapUrl(pin.name);
           const marker = L.marker([lat, lng], { icon }).addTo(mapMarkersGroup);
           marker.bindPopup(`
             <div style="min-width:165px;">
               <div style="font-size:11px;font-weight:800;color:${pMeta.color};">${pMeta.label} · ${escapeHtml(pin.tag || '')}</div>
               <div style="font-size:13px;font-weight:800;color:#0f172a;margin:2px 0;">${escapeHtml(pin.name)}</div>
               <div style="font-size:11px;color:#475569;margin-bottom:7px;">${escapeHtml(pin.memo || '')}</div>
-              <a href="${gmapUrl}" target="_blank" style="display:inline-block;background:#2563eb;color:#fff;padding:4px 9px;border-radius:6px;font-size:11px;font-weight:700;text-decoration:none;">구글 지도 길찾기</a>
+              <a href="${gmapUrl}" target="_blank" rel="noopener" style="display:inline-block;background:#2563eb;color:#fff;padding:4px 9px;border-radius:6px;font-size:11px;font-weight:700;text-decoration:none;">구글맵 열기</a>
             </div>
           `);
 
@@ -1601,6 +1750,7 @@
        일정표 / 가계부 / 준비물 / 쇼핑목록 함수
        ========================================================= */
     function updateExchangedJPY(val) {
+      exchangedJPYEdited = true;
       exchangedJPY = val === '' ? '' : Math.max(0, Number(val));
       saveState();
       updateSummary();
@@ -1933,6 +2083,7 @@
                     </button>
                     <button type="button" onclick="deleteScheduleItemById('${item.id}')"
                       class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-600 transition-colors">🗑️</button>
+                    ${gmapButtonHTML(item)}
                   </div>
                 </td>
                 <td class="py-3.5 px-3 align-top w-36 text-xs font-medium text-slate-500">${item.transport}</td>
@@ -1994,6 +2145,7 @@
                       class="no-print inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80">✏️ 수정</button>
                     <button type="button" onclick="deleteScheduleItemById('${item.id}')"
                       class="no-print px-1.5 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-600">🗑️</button>
+                    ${gmapButtonHTML(item)}
                   </div>
                 </div>
                 <h3 class="place-title text-sm font-extrabold text-slate-900 mb-2">${item.title}</h3>
@@ -2072,16 +2224,7 @@
     }
 
     function recalcPackingHeaderUI() {
-      let pKRW = 0, pJPY = 0, aKRW = 0, aJPY = 0;
-      packingList.forEach(p => {
-        if (p.currency === 'JPY') {
-          pJPY += Number(p.cost) || 0;
-          aJPY += Number(p.actual) || 0;
-        } else {
-          pKRW += Number(p.cost) || 0;
-          aKRW += Number(p.actual) || 0;
-        }
-      });
+      const { pKRW, pJPY, aKRW, aJPY } = calcPackingTotals();
       const pEl = document.getElementById('packTotalPlannedText');
       if (pEl) pEl.textContent = `${formatNumber(pKRW)}원 / ${formatNumber(pJPY)}엔`;
       const aEl = document.getElementById('packTotalActualText');
@@ -2093,16 +2236,7 @@
       const totalCount = packingList.length;
       const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
 
-      let pKRW = 0, pJPY = 0, aKRW = 0, aJPY = 0;
-      packingList.forEach(p => {
-        if (p.currency === 'JPY') {
-          pJPY += Number(p.cost) || 0;
-          aJPY += Number(p.actual) || 0;
-        } else {
-          pKRW += Number(p.cost) || 0;
-          aKRW += Number(p.actual) || 0;
-        }
-      });
+      const { pKRW, pJPY, aKRW, aJPY } = calcPackingTotals();
 
       const categories = ['필수 서류/ 지갑 / 미리 예약 필요', '전자기기', '짐싸기'];
       packingList.forEach(item => { if (!categories.includes(item.category)) categories.push(item.category); });
@@ -2730,10 +2864,72 @@
       showToast('일정표 및 준비물의 실제 사용 경비가 초기화되었습니다.');
     }
 
-    function backupJSON() {
-      const payload = {
+    /* =========================================================
+       구글맵 바로 열기 (장소가 명확한 일정만)
+       ========================================================= */
+    const SCHEDULE_GMAP_QUERIES = {
+      'd1-1': '인천국제공항 제1여객터미널',
+      'd1-2': '인천국제공항 제1여객터미널',
+      'd1-3': '関西国際空港 第2ターミナル',
+      'd1-4': '南海なんば駅',
+      'd1-5': '日本橋アートホテル 大阪',
+      'd1-6': '心斎橋筋商店街',
+      'd1-7': '道頓堀',
+      'd1-8': '日本橋アートホテル 大阪',
+      'd2-1': '黒門市場',
+      'd2-2': '大阪港駅',
+      'd2-3': '海遊館',
+      'd2-4': '天保山マーケットプレース',
+      'd2-5': '梅田駅',
+      'd2-6': '阪急百貨店 うめだ本店',
+      'd2-7': '新世界',
+      'd2-8': '新世界 串かつ だるま',
+      'd2-9': '日本橋アートホテル 大阪',
+      'd3-2': '阪急嵐山駅',
+      'd3-3': '渡月橋',
+      'd3-4': '嵐山',
+      'd3-5': '京都河原町駅',
+      'd3-6': '二年坂',
+      'd3-7': '清水寺',
+      'd3-8': '伏見稲荷駅',
+      'd3-9': '伏見稲荷大社',
+      'd3-10': '日本橋駅 大阪',
+      'd3-11': '道頓堀',
+      'd3-12': '日本橋アートホテル 大阪',
+      'd4-2': '近鉄奈良駅',
+      'd4-3': '東大寺',
+      'd4-4': '奈良三条通り',
+      'd4-5': '中谷堂',
+      'd4-6': '難波八阪神社',
+      'd4-7': '道頓堀',
+      'd4-8': 'なんば',
+      'd4-9': '日本橋アートホテル 大阪',
+      'd5-1': '日本橋アートホテル 大阪',
+      'd5-2': 'なんばパークス',
+      'd5-3': '関西国際空港 第1ターミナル',
+      'd5-4': '関西国際空港 第1ターミナル',
+      'd5-5': '인천국제공항'
+    };
+
+    function getGmapUrl(query) {
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
+    }
+
+    function gmapButtonHTML(item) {
+      const query = SCHEDULE_GMAP_QUERIES[item.id];
+      if (!query) return '';
+      return `<a href="${getGmapUrl(query)}" target="_blank" rel="noopener" class="no-print inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/80 transition-colors"><span>📍</span><span>구글맵 열기</span></a>`;
+    }
+
+    /* =========================================================
+       기록 내보내기 / 불러오기 (클립보드 JSON 텍스트)
+       ========================================================= */
+    function buildRecordPayload() {
+      return {
         exportedAt: new Date().toISOString(),
+        dataVersion: DATA_VERSION,
         exchangedJPY,
+        exchangedJPYEdited,
         flightKRW,
         hotelKRW,
         exchangeRate,
@@ -2743,6 +2939,118 @@
         shoppingList,
         mapPins
       };
+    }
+
+    function copyTextToClipboard(text, onDone) {
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        onDone(ok);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => onDone(true)).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function exportRecordToClipboard() {
+      copyTextToClipboard(JSON.stringify(buildRecordPayload(), null, 2), (ok) => {
+        showToast(ok
+          ? '기록이 클립보드에 복사되었습니다. 메모장에 붙여넣어 보관하세요.'
+          : '복사가 막혔습니다. [백업] 버튼으로 파일 저장을 이용해 주세요.');
+      });
+    }
+
+    function openImportRecordModal() {
+      document.getElementById('importRecordTextarea').value = '';
+      document.getElementById('importRecordModal').classList.remove('hidden');
+    }
+
+    function closeImportRecordModal() {
+      document.getElementById('importRecordModal').classList.add('hidden');
+    }
+
+    function pasteFromClipboardIntoImport() {
+      if (!navigator.clipboard || !navigator.clipboard.readText) {
+        showToast('이 브라우저는 자동 붙여넣기가 안 됩니다. 입력칸을 길게 눌러 붙여넣어 주세요.');
+        return;
+      }
+      navigator.clipboard.readText()
+        .then((text) => {
+          document.getElementById('importRecordTextarea').value = text;
+          showToast('클립보드 내용을 불러왔습니다.');
+        })
+        .catch(() => showToast('클립보드 읽기가 막혔습니다. 입력칸을 길게 눌러 붙여넣어 주세요.'));
+    }
+
+    function confirmImportRecord() {
+      const raw = document.getElementById('importRecordTextarea').value.trim();
+      if (!raw) {
+        showToast('붙여넣은 내용이 없습니다.');
+        return;
+      }
+      try {
+        applyBackupObject(JSON.parse(raw));
+        closeImportRecordModal();
+        showToast('기록이 복원되었습니다.');
+      } catch (e) {
+        showToast('올바른 백업 텍스트가 아닙니다.');
+      }
+    }
+
+    function applyBackupObject(parsed) {
+      if (!parsed || typeof parsed !== 'object') throw new Error('Invalid backup');
+      if (Array.isArray(parsed.fullSchedule) && parsed.fullSchedule.length > 0) {
+        schedule = parsed.fullSchedule;
+      } else {
+        const list = Array.isArray(parsed) ? parsed : parsed.data;
+        if (!Array.isArray(list)) throw new Error('Invalid backup');
+        schedule = DEFAULT_SCHEDULE.map(defItem => {
+          const found = list.find(x => x.id === defItem.id);
+          return found ? { ...defItem, actual: found.actual ?? '', checked: !!found.checked } : { ...defItem };
+        });
+      }
+      if (parsed.exchangedJPY !== undefined) {
+        exchangedJPY = parsed.exchangedJPY;
+        exchangedJPYEdited = parsed.exchangedJPYEdited === true;
+        const exInput = document.getElementById('exchangedJPYInput');
+        if (exInput) exInput.value = exchangedJPY !== '' ? exchangedJPY : '';
+      }
+      if (parsed.flightKRW !== undefined) {
+        flightKRW = parsed.flightKRW;
+        const flightInput = document.getElementById('flightKRWInput');
+        if (flightInput) flightInput.value = flightKRW !== '' ? flightKRW : '';
+      }
+      if (parsed.hotelKRW !== undefined) {
+        hotelKRW = parsed.hotelKRW;
+        const hotelInput = document.getElementById('hotelKRWInput');
+        if (hotelInput) hotelInput.value = hotelKRW !== '' ? hotelKRW : '';
+      }
+      if (parsed.exchangeRate !== undefined) {
+        exchangeRate = Number(parsed.exchangeRate) || 930;
+        const rateInput = document.getElementById('exchangeRateInput');
+        if (rateInput) rateInput.value = exchangeRate;
+      }
+      if (Array.isArray(parsed.packingList)) packingList = parsed.packingList.map(normalizePackingItem);
+      if (Array.isArray(parsed.shoppingList)) shoppingList = parsed.shoppingList.map(normalizeShoppingItem);
+      if (Array.isArray(parsed.mapPins)) mapPins = parsed.mapPins;
+
+      saveState();
+      updateSummary();
+      renderSchedule();
+      if (mainSection === 'map') renderMapSection(true);
+    }
+
+    function backupJSON() {
+      const payload = buildRecordPayload();
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -2761,45 +3069,7 @@
       const reader = new FileReader();
       reader.onload = function (e) {
         try {
-          const parsed = JSON.parse(e.target.result);
-          if (Array.isArray(parsed.fullSchedule) && parsed.fullSchedule.length > 0) {
-            schedule = parsed.fullSchedule;
-          } else {
-            const list = Array.isArray(parsed) ? parsed : parsed.data;
-            if (!Array.isArray(list)) throw new Error('Invalid format');
-            schedule = DEFAULT_SCHEDULE.map(defItem => {
-              const found = list.find(x => x.id === defItem.id);
-              return found ? { ...defItem, actual: found.actual ?? '', checked: !!found.checked } : { ...defItem };
-            });
-          }
-          if (parsed.exchangedJPY !== undefined) {
-            exchangedJPY = parsed.exchangedJPY;
-            const exInput = document.getElementById('exchangedJPYInput');
-            if (exInput) exInput.value = exchangedJPY !== '' ? exchangedJPY : '';
-          }
-          if (parsed.flightKRW !== undefined) {
-            flightKRW = parsed.flightKRW;
-            const flightInput = document.getElementById('flightKRWInput');
-            if (flightInput) flightInput.value = flightKRW !== '' ? flightKRW : '';
-          }
-          if (parsed.hotelKRW !== undefined) {
-            hotelKRW = parsed.hotelKRW;
-            const hotelInput = document.getElementById('hotelKRWInput');
-            if (hotelInput) hotelInput.value = hotelKRW !== '' ? hotelKRW : '';
-          }
-          if (parsed.exchangeRate !== undefined) {
-            exchangeRate = Number(parsed.exchangeRate) || 930;
-            const rateInput = document.getElementById('exchangeRateInput');
-            if (rateInput) rateInput.value = exchangeRate;
-          }
-          if (Array.isArray(parsed.packingList)) packingList = parsed.packingList.map(normalizePackingItem);
-          if (Array.isArray(parsed.shoppingList)) shoppingList = parsed.shoppingList.map(normalizeShoppingItem);
-          if (Array.isArray(parsed.mapPins)) mapPins = parsed.mapPins;
-
-          saveState();
-          updateSummary();
-          renderSchedule();
-          if (mainSection === 'map') renderMapSection(true);
+          applyBackupObject(JSON.parse(e.target.result));
           showToast('백업 데이터가 성공적으로 복원되었습니다.');
         } catch (err) {
           showToast('올바른 백업 파일이 아닙니다.');
