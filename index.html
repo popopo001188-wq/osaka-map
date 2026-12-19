@@ -896,6 +896,7 @@
       { id: 'd2-4', day: 'Day 2', time: '12:30 PM', category: '식사', title: '점심 (덴포잔 마켓플레이스)', transport: '식사 · -', routeHtml: '덴포잔 마켓플레이스 내 식당가 / 나니와 쿠이신보 요코초 식사', cost: 5000, currency: 'JPY', prebooked: false, actual: '', checked: false },
       { id: 'd2-5', day: 'Day 2', time: '1:30 PM', category: '이동', title: '우메다역 이동', transport: '도보/전철 · 5분/25분', routeHtml: '오사카코역(<span class="line-badge line-chuo">주오선(초록색)</span> 이코마/나카라이/가타노시방면/6정거장) → 혼마치역(<span class="line-badge line-midosuji">미도스지선(빨간색)</span> 신오사카/센리추오방면/2정거장) → <strong>우메다역 하차</strong>', cost: 580, currency: 'JPY', prebooked: false, actual: '', checked: false },
       { id: 'd2-6', day: 'Day 2', time: '2:00 PM', category: '쇼핑', title: '우메다 실내 쇼핑', transport: '쇼핑 · -', routeHtml: '한큐백화점, 헵파이브(HEP FIVE), 그랜드프론트 오사카 등 우메다 일대 실내 쇼핑', cost: 10000, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      { id: 'd2-6a', day: 'Day 2', time: '2:30 PM', category: '쇼핑', title: 'PLAZA 우메다 헵파이브점', transport: '쇼핑 · -', routeHtml: 'HEP FIVE 4층 · 화장품·잡화 편집숍 · 매일 11:00~21:00', cost: 0, currency: 'JPY', prebooked: false, actual: '', checked: false },
       { id: 'd2-7', day: 'Day 2', time: '5:30 PM', category: '이동', title: '신세카이 이동', transport: '전철 · 13분', routeHtml: '우메다역(<span class="line-badge line-midosuji">미도스지선(빨간색)</span> 덴노지/나카모즈방면/6정거장) → <strong>도부쓰엔마에역 하차(1번/5번)</strong> 또는 사카이스지선 에비스초역 하차 <span class="tip-pill tip-rose">타면 안 됨: 나카쓰/신오사카 종착 열차 탑승 금지</span> (쇼핑 짐이 많다면 우메다에서 바로 닛폰바시 숙소 복귀도 추천)', cost: 480, currency: 'JPY', prebooked: false, actual: '', checked: false },
       { id: 'd2-8', day: 'Day 2', time: '6:00 PM', category: '식사', title: '저녁 (신세카이 명물 쿠시카츠)', transport: '식사 · -', routeHtml: '다루마, 야에카츠 등 쿠시카츠 맛집 (현금 결제 위주 상점 많음)', cost: 10000, currency: 'JPY', prebooked: false, actual: '', checked: false },
       { id: 'd2-9', day: 'Day 2', time: '8:30 PM', category: '숙소', title: '니폰바시 아트호텔 복귀', transport: '도보/전철 · 8분/4분', routeHtml: '도부쓰엔마에역 또는 에비스초역(<span class="line-badge line-sakaisuji">사카이스지선(갈색)</span> 덴진바시스지로쿠초메/기타센리방면/1정거장(에비스초) 또는 2정거장(도부쓰엔마에역)) → <strong>닛폰바시역 하차</strong>(6번/10번출구 나와 도보 7-8분 / 도보 이동시 20분)', cost: 380, currency: 'JPY', prebooked: false, actual: '', checked: false },
@@ -940,6 +941,7 @@
       { id: 'mp-5', category: 'Day 2', name: '구로몬 시장', tag: '아침', memo: '길거리 음식 및 아침 식사', lat: 34.6655, lng: 135.5063 },
       { id: 'mp-6', category: 'Day 2', name: '오사카 가이유칸 & 덴포잔', tag: '관광', memo: '해유관 관람 및 마켓플레이스 점심', lat: 34.6545, lng: 135.4290 },
       { id: 'mp-7', category: 'Day 2', name: '우메다역 (한큐백화점·헵파이브·그랜드프론트)', tag: '쇼핑', memo: '우메다 일대 실내 쇼핑 (백화점·쇼핑몰)', lat: 34.7040, lng: 135.4983 },
+      { id: 'mp-20', category: 'Day 2', name: 'PLAZA 우메다 헵파이브점 (HEP FIVE 4F)', tag: '쇼핑', memo: 'HEP FIVE 4층 · 화장품·잡화 편집숍 · 매일 11:00~21:00', lat: 34.7040116, lng: 135.5004816, gmapUrl: 'https://maps.google.com/?cid=18330197137019453041' },
       { id: 'mp-8', category: 'Day 2', name: '신세카이 (쿠시카츠)', tag: '저녁', memo: '다루마, 야에카츠 등 쿠시카츠 저녁', lat: 34.6525, lng: 135.5063 },
 
       { id: 'mp-9', category: 'Day 3', name: '아라시야마 (도게츠교·치쿠린)', tag: '관광', memo: '대나무숲 및 노노미야 신사 산책', lat: 35.0116, lng: 135.6777 },
@@ -969,9 +971,10 @@
     /* ---------------------------------------------------------
        저장된 기록(지출·체크)은 그대로 두고, 바뀐 일정/준비물 문구만
        기본값에 맞춰 갱신하는 마이그레이션
-       (DATA_VERSION을 올리면 MIGRATION_FIELDS 목록만큼 다시 적용)
+       (DATA_VERSION을 올리면 MIGRATION_FIELDS 목록만큼 다시 적용,
+        MIGRATION_NEW_IDS의 새 항목은 저장된 목록에 없으면 해당 위치에 추가)
        --------------------------------------------------------- */
-    const DATA_VERSION = 2;
+    const DATA_VERSION = 3;
     const DEFAULT_EXCHANGED_JPY = 102000;
     const MIGRATION_FIELDS = {
       schedule: {
@@ -988,6 +991,10 @@
       pins: {
         'mp-7': ['name', 'tag', 'memo']
       }
+    };
+    const MIGRATION_NEW_IDS = {
+      schedule: ['d2-6a'],
+      pins: ['mp-20']
     };
 
     let schedule = [];
@@ -1082,9 +1089,24 @@
           fieldMap[id].forEach((field) => { item[field] = def[field]; });
         });
       };
+      const addMissingDefaults = (list, defaults, ids) => {
+        ids.forEach((id) => {
+          if (list.some((x) => x.id === id)) return;
+          const defIdx = defaults.findIndex((x) => x.id === id);
+          if (defIdx === -1) return;
+          let insertAt = list.length;
+          for (let i = defIdx - 1; i >= 0; i--) {
+            const idx = list.findIndex((x) => x.id === defaults[i].id);
+            if (idx !== -1) { insertAt = idx + 1; break; }
+          }
+          list.splice(insertAt, 0, { ...defaults[defIdx] });
+        });
+      };
       patchList(schedule, DEFAULT_SCHEDULE, MIGRATION_FIELDS.schedule);
       patchList(packingList, DEFAULT_PACKING_LIST, MIGRATION_FIELDS.packing);
       patchList(mapPins, DEFAULT_MAP_PINS, MIGRATION_FIELDS.pins);
+      addMissingDefaults(schedule, DEFAULT_SCHEDULE, MIGRATION_NEW_IDS.schedule);
+      addMissingDefaults(mapPins, DEFAULT_MAP_PINS, MIGRATION_NEW_IDS.pins);
       return true;
     }
 
@@ -1460,7 +1482,7 @@
       filtered.forEach((pin, idx) => {
         const pMeta = getMapTabMeta(pin.category);
         const badge = pMeta.icon ? pMeta.icon : (idx + 1);
-        const gmapUrl = getGmapUrl(pin.name);
+        const gmapUrl = getGmapUrl(pin.gmapUrl || pin.name);
         const isSel = selectedMapPinId === pin.id;
 
         const card = document.createElement('div');
@@ -1516,7 +1538,7 @@
             iconAnchor: [14, 14]
           });
 
-          const gmapUrl = getGmapUrl(pin.name);
+          const gmapUrl = getGmapUrl(pin.gmapUrl || pin.name);
           const marker = L.marker([lat, lng], { icon }).addTo(mapMarkersGroup);
           marker.bindPopup(`
             <div style="min-width:165px;">
@@ -2894,6 +2916,7 @@
       'd2-4': '天保山マーケットプレース',
       'd2-5': '梅田駅',
       'd2-6': '阪急百貨店 うめだ本店',
+      'd2-6a': 'https://maps.google.com/?cid=18330197137019453041',
       'd2-7': '新世界',
       'd2-8': '新世界 串かつ だるま',
       'd2-9': '日本橋アートホテル 大阪',
@@ -2924,6 +2947,7 @@
     };
 
     function getGmapUrl(query) {
+      if (/^https?:\/\//i.test(String(query || ''))) return query;
       return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
     }
 
