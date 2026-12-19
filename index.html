@@ -974,7 +974,7 @@
        (DATA_VERSION을 올리면 MIGRATION_FIELDS 목록만큼 다시 적용,
         MIGRATION_NEW_IDS의 새 항목은 저장된 목록에 없으면 해당 위치에 추가)
        --------------------------------------------------------- */
-    const DATA_VERSION = 3;
+    const DATA_VERSION = 4;
     const DEFAULT_EXCHANGED_JPY = 102000;
     const MIGRATION_FIELDS = {
       schedule: {
@@ -1208,9 +1208,14 @@
     function sortScheduleByTime() {
       const toMinutes = (timeStr) => {
         if (!timeStr) return 9999;
-        const match = String(timeStr).match(/(\d{1,2})\s*:\s*(\d{2})/);
+        const match = String(timeStr).match(/(\d{1,2})\s*:\s*(\d{2})\s*(AM|PM)?/i);
         if (!match) return 9999;
-        return parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
+        let hours = parseInt(match[1], 10);
+        const minutes = parseInt(match[2], 10);
+        const meridiem = (match[3] || '').toUpperCase();
+        if (meridiem === 'PM' && hours < 12) hours += 12;
+        if (meridiem === 'AM' && hours === 12) hours = 0;
+        return hours * 60 + minutes;
       };
 
       schedule.sort((a, b) => {
