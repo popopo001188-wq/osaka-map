@@ -419,11 +419,11 @@
             </button>
             <button onclick="setDayFilter('Day 2')" id="filter-Day 2"
               class="day-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200/70 text-slate-600 transition-all">
-              Day 2 · 해유관/우메다
+              Day 2 · 교토 투어
             </button>
             <button onclick="setDayFilter('Day 3')" id="filter-Day 3"
               class="day-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200/70 text-slate-600 transition-all">
-              Day 3 · 교토 투어
+              Day 3 · 해유관/우메다
             </button>
             <button onclick="setDayFilter('Day 4')" id="filter-Day 4"
               class="day-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200/70 text-slate-600 transition-all">
@@ -473,8 +473,8 @@
         <div class="bg-[#fffbeb] border border-[#fde68a] rounded-xl px-3.5 py-2.5 text-xs text-[#92400e] leading-relaxed">
           <div class="flex flex-col gap-1">
             <div class="font-extrabold text-amber-900">⚠️ 전 일정 핵심 체크 (탑승 금지 및 패스권 안내):</div>
-            <div>• <strong>Day 2:</strong> 평일 엔조이에코카드(2인 1,640엔) 구매 시 지하철 9,300원(약 1,000엔) 이상 이용 시 이득 + 해유관 할인</div>
-            <div>• <strong>Day 3:</strong> 한큐 특급 <span class="text-rose-700 font-extrabold underline">4호차(PRiVACE 유료칸) 탑승 금지</span> &amp; 게이한 특급 <span class="text-rose-700 font-extrabold underline">6호차(프리미엄카 유료칸) 탑승 금지</span> / <strong>기요미즈고조역 특급 무정차 통과(탑승 금지)</strong></div>
+            <div>• <strong>Day 2:</strong> 한큐 특급 <span class="text-rose-700 font-extrabold underline">4호차(PRiVACE 유료칸) 탑승 금지</span> &amp; 게이한 특급 <span class="text-rose-700 font-extrabold underline">6호차(프리미엄카 유료칸) 탑승 금지</span> / <strong>기요미즈고조역 특급 무정차 통과(탑승 금지)</strong></div>
+            <div>• <strong>Day 3:</strong> 평일 엔조이에코카드(2인 1,640엔) 구매 시 지하철 9,300원(약 1,000엔) 이상 이용 시 이득 + 해유관 할인</div>
             <div>• <strong>Day 4:</strong> 긴테쓰나라선 <span class="text-rose-700 font-extrabold underline">보통(완행) 탑승 금지(1시간 이상 소요)</span> &amp; <span class="text-rose-700 font-extrabold">유료 특급(별도 요금) 탑승 금지</span> — 반드시 <strong>쾌속급행(7정거장)</strong> 또는 <strong>급행(10정거장)</strong> 탑승</div>
           </div>
         </div>
@@ -541,8 +541,8 @@
           <label class="block text-[11px] font-extrabold text-slate-600 mb-1">카테고리</label>
           <select id="mapPinCategory" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800">
             <option value="Day 1">Day 1 · 도착/도톤보리</option>
-            <option value="Day 2">Day 2 · 해유관/우메다</option>
-            <option value="Day 3">Day 3 · 교토 투어</option>
+            <option value="Day 2">Day 2 · 교토 투어</option>
+            <option value="Day 3">Day 3 · 해유관/우메다</option>
             <option value="Day 4">Day 4 · 나라/구로몬</option>
             <option value="Day 5">Day 5 · 난바/귀국</option>
           </select>
@@ -616,8 +616,8 @@
             <select id="editDay" required
               class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="Day 1">Day 1 · 도착/도톤보리</option>
-              <option value="Day 2">Day 2 · 해유관/우메다</option>
-              <option value="Day 3">Day 3 · 교토 투어</option>
+              <option value="Day 2">Day 2 · 교토 투어</option>
+              <option value="Day 3">Day 3 · 해유관/우메다</option>
               <option value="Day 4">Day 4 · 나라/구로몬</option>
               <option value="Day 5">Day 5 · 난바/귀국</option>
             </select>
@@ -820,8 +820,8 @@
 
     const DAY_HEADERS = {
       'Day 1': 'Day 1 · 오사카 도착 & 도톤보리 (2027-01-20)',
-      'Day 2': 'Day 2 · 가이유칸 & 우메다 & 신세카이 (2027-01-21 · 평일 엔조이에코카드 2인 1,640엔 추천)',
-      'Day 3': 'Day 3 · 교토 아라시야마 & 청수사 & 후시미이나리 (2027-01-22)',
+      'Day 2': 'Day 2 · 교토 아라시야마 & 청수사 & 후시미이나리 (2027-01-21)',
+      'Day 3': 'Day 3 · 가이유칸 & 우메다 & 신세카이 (2027-01-22 · 평일 엔조이에코카드 2인 1,640엔 추천)',
       'Day 4': 'Day 4 · 나라공원 & 난바 야사카 신사 (2027-01-23 · 긴테쓰 급행/쾌속급행 필수)',
       'Day 5': 'Day 5 · 난바 마무리 & 간사이공항 귀국 (2027-01-24)'
     };
@@ -834,7 +834,7 @@
       { id: 'p-5', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '인천공항 T1 공식 발렛 주차', qty: '1', note: '예약번호 902097592868 · 레이 EV 48머2865 · 단기 B1 A구역 15', cost: 0, currency: 'KRW', actual: '', checked: false },
       { id: 'p-6', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '귀국편 라피트 편도 2장 예약하기', qty: '2', note: '1/24 난카이난바 → 간사이공항 · 12/26 이후 구매 (유효기간 30일) · 입국편 리무진버스 예매 완료', cost: 0, currency: 'KRW', actual: '', checked: false },
       { id: 'p-7', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '가이유칸 예약하기', qty: '2', note: '12월 22일', cost: 0, currency: 'KRW', actual: '', checked: false },
-      { id: 'p-8', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '오사카패스권', qty: '2', note: '2일차 오사카역/닛폰바시역 발권기 구매', cost: 1640, currency: 'JPY', actual: '', checked: false },
+      { id: 'p-8', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '오사카패스권', qty: '2', note: '3일차 오사카역/닛폰바시역 발권기 구매', cost: 1640, currency: 'JPY', actual: '', checked: false },
       { id: 'p-9', category: '필수 서류/ 지갑 / 미리 예약 필요', name: 'Visit Japan Web 등록', qty: '2', note: '출국 1주일 전 입국/세관 QR 캡처', cost: 0, currency: 'KRW', actual: '', checked: false },
       { id: 'p-10', category: '필수 서류/ 지갑 / 미리 예약 필요', name: '실물 ICOCA 카드 구매 (현금만 가능, 1인 2,000엔~)', qty: '2인', note: '갤럭시라 모바일 ICOCA 발급 불가', cost: 4000, currency: 'JPY', actual: '', checked: false },
       { id: 'p-11', category: '전자기기', name: '스마트폰 & 충전기', qty: '2세트', note: '', cost: 0, currency: 'KRW', actual: '', checked: false },
@@ -889,31 +889,31 @@
       { id: 'd1-6', day: 'Day 1', time: '7:30 PM', category: '쇼핑', title: '신사이바시 쇼핑 및 구경', transport: '도보 · 15분', routeHtml: '다이마루 백화점, 파르코, 신사이바시스지 아케이드 상점가 구경', cost: 10000, currency: 'JPY', prebooked: false, actual: '', checked: false },
       { id: 'd1-7', day: 'Day 1', time: '9:30 PM', category: '식사', title: '저녁 (도톤보리)', transport: '도보 · 10분', routeHtml: '이치란/야키니쿠/라멘 등 저녁, <strong>도톤보리 리버크루즈</strong> 추천 (도착 직후 매표소에서 희망 시간대 선예매 권장)', cost: 10000, currency: 'JPY', prebooked: false, actual: '', checked: false },
       { id: 'd1-8', day: 'Day 1', time: '밤', category: '숙소', title: '니폰바시 아트호텔 복귀', transport: '도보 · 10분', routeHtml: '도톤보리에서 숙소 도보 복귀 및 휴식', cost: 0, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      // DAY 2
-      { id: 'd2-1', day: 'Day 2', time: '9:15 AM', category: '식사', title: '아침 (구로몬시장)', transport: '도보 · 10분', routeHtml: '숙소에서 시장 도보 이동 후 길거리 음식 / 아침 식사 <span class="tip-pill tip-green">평일 엔조이에코카드(2인 1,640엔) 구매 추천</span>', cost: 5000, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      { id: 'd2-2', day: 'Day 2', time: '10:20 AM', category: '이동', title: '오사카코역 이동', transport: '도보/전철 · 5분/25분', routeHtml: '닛폰바시역(<span class="line-badge line-sakaisuji">사카이스지선(갈색)</span> 덴진바시스지로쿠초메/기타센리방면/2정거장) → 사카이스지혼마치역(<span class="line-badge line-chuo">주오선(초록색)</span> 코스모스퀘어방면/6정거장) → <strong>오사카코역 하차(1번 출구)</strong>', cost: 580, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      { id: 'd2-3', day: 'Day 2', time: '11:00 AM', category: '관광', title: '가이유칸(해유관) & 덴포잔', transport: '관광 · -', routeHtml: '대기 많고 시간대별 입장 제한 있음 / 방문 시간대 지정한 E티켓 예매하기 <span class="tip-pill tip-rose">12/22 예약하기</span>', cost: 54000, currency: 'KRW', prebooked: true, actual: '', checked: false },
-      { id: 'd2-4', day: 'Day 2', time: '1:00 PM', category: '식사', title: '점심 (덴포잔 마켓플레이스)', transport: '식사 · -', routeHtml: '덴포잔 마켓플레이스 내 식당가 / 나니와 쿠이신보 요코초 식사', cost: 5000, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      { id: 'd2-5', day: 'Day 2', time: '2:00 PM', category: '이동', title: '우메다역 이동', transport: '도보/전철 · 5분/25분', routeHtml: '오사카코역(<span class="line-badge line-chuo">주오선(초록색)</span> 이코마/나카라이/가타노시방면/6정거장) → 혼마치역(<span class="line-badge line-midosuji">미도스지선(빨간색)</span> 신오사카/센리추오방면/2정거장) → <strong>우메다역 하차</strong>', cost: 580, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      { id: 'd2-6', day: 'Day 2', time: '2:30 PM', category: '쇼핑', title: '우메다 실내 쇼핑', transport: '쇼핑 · -', routeHtml: '한큐백화점, 헵파이브(HEP FIVE), 그랜드프론트 오사카 등 우메다 일대 실내 쇼핑', cost: 10000, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      { id: 'd2-6a', day: 'Day 2', time: '3:00 PM', category: '쇼핑', title: 'PLAZA 우메다 헵파이브점', transport: '쇼핑 · -', routeHtml: 'HEP FIVE 4층 · 화장품·잡화 편집숍 · 매일 11:00~21:00', cost: 0, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      { id: 'd2-6b', day: 'Day 2', time: '5:00 PM', category: '식사', title: '사루쇼쿠도 바루치카03점', transport: '식사 · -', routeHtml: 'サル食堂 バルチカ03店 · 이노게이트 오사카 4층 · 톤텍 정식·오므라이스·갓파시루 인기(밥 리필) · 목 10:50~15:00 / 17:00~22:00', cost: 3000, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      { id: 'd2-7', day: 'Day 2', time: '6:15 PM', category: '이동', title: '신세카이 이동', transport: '전철 · 13분', routeHtml: '우메다역(<span class="line-badge line-midosuji">미도스지선(빨간색)</span> 덴노지/나카모즈방면/6정거장) → <strong>도부쓰엔마에역 하차(1번/5번)</strong> 또는 사카이스지선 에비스초역 하차 <span class="tip-pill tip-rose">타면 안 됨: 나카쓰/신오사카 종착 열차 탑승 금지</span> (쇼핑 짐이 많다면 우메다에서 바로 닛폰바시 숙소 복귀도 추천)', cost: 480, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      { id: 'd2-8', day: 'Day 2', time: '7:00 PM', category: '식사', title: '저녁 (신세카이 명물 쿠시카츠)', transport: '식사 · -', routeHtml: '다루마, 야에카츠 등 쿠시카츠 맛집 · 가벼운 2차로 나마비루 + 쿠시카츠 (현금 결제 위주 상점 많음)', cost: 10000, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      { id: 'd2-9', day: 'Day 2', time: '9:00 PM', category: '숙소', title: '니폰바시 아트호텔 복귀', transport: '도보/전철 · 8분/4분', routeHtml: '도부쓰엔마에역 또는 에비스초역(<span class="line-badge line-sakaisuji">사카이스지선(갈색)</span> 덴진바시스지로쿠초메/기타센리방면/1정거장(에비스초) 또는 2정거장(도부쓰엔마에역)) → <strong>닛폰바시역 하차</strong>(6번/10번출구 나와 도보 7-8분 / 도보 이동시 20분)', cost: 380, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      // DAY 3
-      { id: 'd3-1', day: 'Day 3', time: '7:30 AM', category: '식사', title: '아침', transport: '식사 · -', routeHtml: '숙소 인근 식당 또는 편의점에서 가볍게 식사', cost: 3000, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      { id: 'd3-2', day: 'Day 3', time: '8:15 AM', category: '이동', title: '한큐 아라시야마역 이동', transport: '전철/도보 · 55분/5분', routeHtml: '닛폰바시역(<span class="line-badge line-sakaisuji">사카이스지선(갈색)</span> 기타센리/다카쓰키방면/8정거장) → 아와지역(내린 승강장 맞은편 <span class="line-badge line-hankyu">한큐 교토선(밤색)</span> 가와라마치방면(특급)/4정거장) <span class="tip-pill tip-rose">타면 안 됨: 4호차(PRiVACE 유료 지정석) 탑승 금지</span> → 가쓰라역(<span class="line-badge line-hankyu">한큐 아라시야마선</span> 환승/3정거장) → <strong>한큐 아라시야마역 하차</strong>', cost: 1340, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      { id: 'd3-3', day: 'Day 3', time: '9:40 AM', category: '관광', title: '아라시야마 (도게츠교 & 치쿠린)', transport: '관광 · 2시간20분', routeHtml: '도게츠교 건너 → 메인 상점가 → 대나무숲(치쿠린) → 노노미야 신사 산책 코스', cost: 0, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      { id: 'd3-4', day: 'Day 3', time: '12:00 PM', category: '식사', title: '점심 (아라시야마 메인 거리 식사)', transport: '식사 · -', routeHtml: '아라시야마 메인 거리 식당 점심 식사', cost: 5000, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      { id: 'd3-5', day: 'Day 3', time: '1:00 PM', category: '이동', title: '교토 가와라마치역 이동', transport: '전철/도보 · 20분/10분', routeHtml: '한큐 아라시야마역(<span class="line-badge line-hankyu">한큐 아라시야마선</span>/3정거장) → 가쓰라역(<span class="line-badge line-hankyu">한큐 교토본선</span> 가와라마치방면(특급)/3정거장) <span class="tip-pill tip-rose">타면 안 됨: 4호차 유료칸 탑승 금지</span> → <strong>교토가와라마치역 하차</strong>', cost: 480, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      { id: 'd3-6', day: 'Day 3', time: '1:30 PM', category: '관광', title: '기온거리 / 니넨자카 / 산넨자카', transport: '관광 · 1시간30분', routeHtml: '교토가와라마치역 → 기온거리(하나미코지) → 니넨자카 → 산넨자카 → 기요미즈데라(청수사) 출구', cost: 0, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      { id: 'd3-7', day: 'Day 3', time: '3:00 PM', category: '관광', title: '기요미즈데라 (청수사)', transport: '관광 · 1시간30분', routeHtml: '(18:00 매표 마감). 다음 일정을 위해 <span class="tip-pill tip-amber">늦어도 16:35경 하산 시작 권장!</span>', cost: 1000, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      { id: 'd3-8', day: 'Day 3', time: '4:35 PM', category: '이동', title: '후시미이나리 신사 이동', transport: '도보/전철 · 20분/5분', routeHtml: '청수사(도보20분/고조자카방향) → 기요미즈고조역(<span class="line-badge line-keihan">게이한 본선</span> 요도야바시, 나카노시마방면/준급 또는 보통/3정거장) <span class="tip-pill tip-rose">타면 안 됨: 특급 열차 무정차 통과 — 절대 탑승 금지!</span> → <strong>후시미이나리역 하차</strong>', cost: 440, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      { id: 'd3-9', day: 'Day 3', time: '5:15 PM', category: '관광', title: '후시미이나리 신사', transport: '관광 · 1시간15분', routeHtml: '24시간 개방 / 무료 / 일몰(17:15) 이후 어두우므로 입구 센본토리이 ~ \'오쿠샤 봉배소\' 초입까지만 45분 내외로 가볍게 왕복 후 하산', cost: 0, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      { id: 'd3-10', day: 'Day 3', time: '6:10 PM', category: '이동', title: '닛폰바시역 복귀', transport: '전철/도보 · 45분/8분', routeHtml: '후시미이나리역(<span class="line-badge line-keihan">게이한 본선</span> 요도야바시, 나카노시마방면/준급 또는 보통/5정거장) → 단바바시역(맞은편 승강장 게이한 특급 환승/5정거장) <span class="tip-pill tip-rose">타면 안 됨: 게이한 특급 6호차(프리미엄카 유료칸) 탑승 금지!</span> → 기타하마역(<span class="line-badge line-sakaisuji">사카이스지선(갈색)</span> 덴가차야방면/3정거장) → <strong>닛폰바시역 하차(6번/10번)</strong>', cost: 1340, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      { id: 'd3-11', day: 'Day 3', time: '7:10 PM', category: '식사', title: '저녁 (도톤보리/난바/야키니쿠/스시)', transport: '식사 · -', routeHtml: '도톤보리 또는 난바 일대 저녁 식사', cost: 10000, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      { id: 'd3-12', day: 'Day 3', time: '밤', category: '숙소', title: '니폰바시 아트호텔 복귀', transport: '도보 · 10분', routeHtml: '도보 복귀 후 휴식', cost: 0, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      // DAY 2 (2027-01-21 목 · 교토) — 2·3일차 스왑: 기존 3일차(d3-*) 일정을 Day 2로 이동 (id는 저장 기록 유지용)
+      { id: 'd3-1', day: 'Day 2', time: '7:30 AM', category: '식사', title: '아침', transport: '식사 · -', routeHtml: '숙소 인근 식당 또는 편의점에서 가볍게 식사', cost: 3000, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      { id: 'd3-2', day: 'Day 2', time: '8:15 AM', category: '이동', title: '한큐 아라시야마역 이동', transport: '전철/도보 · 55분/5분', routeHtml: '닛폰바시역(<span class="line-badge line-sakaisuji">사카이스지선(갈색)</span> 기타센리/다카쓰키방면/8정거장) → 아와지역(내린 승강장 맞은편 <span class="line-badge line-hankyu">한큐 교토선(밤색)</span> 가와라마치방면(특급)/4정거장) <span class="tip-pill tip-rose">타면 안 됨: 4호차(PRiVACE 유료 지정석) 탑승 금지</span> → 가쓰라역(<span class="line-badge line-hankyu">한큐 아라시야마선</span> 환승/3정거장) → <strong>한큐 아라시야마역 하차</strong>', cost: 1340, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      { id: 'd3-3', day: 'Day 2', time: '9:40 AM', category: '관광', title: '아라시야마 (도게츠교 & 치쿠린)', transport: '관광 · 2시간20분', routeHtml: '도게츠교 건너 → 메인 상점가 → 대나무숲(치쿠린) → 노노미야 신사 산책 코스', cost: 0, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      { id: 'd3-4', day: 'Day 2', time: '12:00 PM', category: '식사', title: '점심 (아라시야마 메인 거리 식사)', transport: '식사 · -', routeHtml: '아라시야마 메인 거리 식당 점심 식사', cost: 5000, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      { id: 'd3-5', day: 'Day 2', time: '1:00 PM', category: '이동', title: '교토 가와라마치역 이동', transport: '전철/도보 · 20분/10분', routeHtml: '한큐 아라시야마역(<span class="line-badge line-hankyu">한큐 아라시야마선</span>/3정거장) → 가쓰라역(<span class="line-badge line-hankyu">한큐 교토본선</span> 가와라마치방면(특급)/3정거장) <span class="tip-pill tip-rose">타면 안 됨: 4호차 유료칸 탑승 금지</span> → <strong>교토가와라마치역 하차</strong>', cost: 480, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      { id: 'd3-6', day: 'Day 2', time: '1:30 PM', category: '관광', title: '기온거리 / 니넨자카 / 산넨자카', transport: '관광 · 1시간30분', routeHtml: '교토가와라마치역 → 기온거리(하나미코지) → 니넨자카 → 산넨자카 → 기요미즈데라(청수사) 출구', cost: 0, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      { id: 'd3-7', day: 'Day 2', time: '3:00 PM', category: '관광', title: '기요미즈데라 (청수사)', transport: '관광 · 1시간30분', routeHtml: '(18:00 매표 마감). 다음 일정을 위해 <span class="tip-pill tip-amber">늦어도 16:35경 하산 시작 권장!</span>', cost: 1000, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      { id: 'd3-8', day: 'Day 2', time: '4:35 PM', category: '이동', title: '후시미이나리 신사 이동', transport: '도보/전철 · 20분/5분', routeHtml: '청수사(도보20분/고조자카방향) → 기요미즈고조역(<span class="line-badge line-keihan">게이한 본선</span> 요도야바시, 나카노시마방면/준급 또는 보통/3정거장) <span class="tip-pill tip-rose">타면 안 됨: 특급 열차 무정차 통과 — 절대 탑승 금지!</span> → <strong>후시미이나리역 하차</strong>', cost: 440, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      { id: 'd3-9', day: 'Day 2', time: '5:15 PM', category: '관광', title: '후시미이나리 신사', transport: '관광 · 1시간15분', routeHtml: '24시간 개방 / 무료 / 일몰(17:15) 이후 어두우므로 입구 센본토리이 ~ \'오쿠샤 봉배소\' 초입까지만 45분 내외로 가볍게 왕복 후 하산', cost: 0, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      { id: 'd3-10', day: 'Day 2', time: '6:10 PM', category: '이동', title: '닛폰바시역 복귀', transport: '전철/도보 · 45분/8분', routeHtml: '후시미이나리역(<span class="line-badge line-keihan">게이한 본선</span> 요도야바시, 나카노시마방면/준급 또는 보통/5정거장) → 단바바시역(맞은편 승강장 게이한 특급 환승/5정거장) <span class="tip-pill tip-rose">타면 안 됨: 게이한 특급 6호차(프리미엄카 유료칸) 탑승 금지!</span> → 기타하마역(<span class="line-badge line-sakaisuji">사카이스지선(갈색)</span> 덴가차야방면/3정거장) → <strong>닛폰바시역 하차(6번/10번)</strong>', cost: 1340, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      { id: 'd3-11', day: 'Day 2', time: '7:10 PM', category: '식사', title: '저녁 (도톤보리/난바/야키니쿠/스시)', transport: '식사 · -', routeHtml: '도톤보리 또는 난바 일대 저녁 식사', cost: 10000, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      { id: 'd3-12', day: 'Day 2', time: '밤', category: '숙소', title: '니폰바시 아트호텔 복귀', transport: '도보 · 10분', routeHtml: '도보 복귀 후 휴식', cost: 0, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      // DAY 3 (2027-01-22 금 · 가이유칸·우메다·신세카이) — 2·3일차 스왑: 기존 2일차(d2-*) 일정을 Day 3로 이동 (id는 저장 기록 유지용)
+      { id: 'd2-1', day: 'Day 3', time: '9:15 AM', category: '식사', title: '아침 (구로몬시장)', transport: '도보 · 10분', routeHtml: '숙소에서 시장 도보 이동 후 길거리 음식 / 아침 식사 <span class="tip-pill tip-green">평일 엔조이에코카드(2인 1,640엔) 구매 추천</span>', cost: 5000, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      { id: 'd2-2', day: 'Day 3', time: '10:20 AM', category: '이동', title: '오사카코역 이동', transport: '도보/전철 · 5분/25분', routeHtml: '닛폰바시역(<span class="line-badge line-sakaisuji">사카이스지선(갈색)</span> 덴진바시스지로쿠초메/기타센리방면/2정거장) → 사카이스지혼마치역(<span class="line-badge line-chuo">주오선(초록색)</span> 코스모스퀘어방면/6정거장) → <strong>오사카코역 하차(1번 출구)</strong>', cost: 580, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      { id: 'd2-3', day: 'Day 3', time: '11:00 AM', category: '관광', title: '가이유칸(해유관) & 덴포잔', transport: '관광 · -', routeHtml: '대기 많고 시간대별 입장 제한 있음 / 방문 시간대 지정한 E티켓 예매하기 <span class="tip-pill tip-rose">12/22 예약하기</span>', cost: 54000, currency: 'KRW', prebooked: true, actual: '', checked: false },
+      { id: 'd2-4', day: 'Day 3', time: '1:00 PM', category: '식사', title: '점심 (덴포잔 마켓플레이스)', transport: '식사 · -', routeHtml: '덴포잔 마켓플레이스 내 식당가 / 나니와 쿠이신보 요코초 식사', cost: 5000, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      { id: 'd2-5', day: 'Day 3', time: '2:00 PM', category: '이동', title: '우메다역 이동', transport: '도보/전철 · 5분/25분', routeHtml: '오사카코역(<span class="line-badge line-chuo">주오선(초록색)</span> 이코마/나카라이/가타노시방면/6정거장) → 혼마치역(<span class="line-badge line-midosuji">미도스지선(빨간색)</span> 신오사카/센리추오방면/2정거장) → <strong>우메다역 하차</strong>', cost: 580, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      { id: 'd2-6', day: 'Day 3', time: '2:30 PM', category: '쇼핑', title: '우메다 실내 쇼핑', transport: '쇼핑 · -', routeHtml: '한큐백화점, 헵파이브(HEP FIVE), 그랜드프론트 오사카 등 우메다 일대 실내 쇼핑', cost: 10000, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      { id: 'd2-6a', day: 'Day 3', time: '3:00 PM', category: '쇼핑', title: 'PLAZA 우메다 헵파이브점', transport: '쇼핑 · -', routeHtml: 'HEP FIVE 4층 · 화장품·잡화 편집숍 · 매일 11:00~21:00', cost: 0, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      { id: 'd2-6b', day: 'Day 3', time: '5:00 PM', category: '식사', title: '사루쇼쿠도 바루치카03점', transport: '식사 · -', routeHtml: 'サル食堂 バルチカ03店 · 이노게이트 오사카 4층 · 톤텍 정식·오므라이스·갓파시루 인기(밥 리필) · 월~금 10:50~15:00 / 17:00~22:00', cost: 3000, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      { id: 'd2-7', day: 'Day 3', time: '6:15 PM', category: '이동', title: '신세카이 이동', transport: '전철 · 13분', routeHtml: '우메다역(<span class="line-badge line-midosuji">미도스지선(빨간색)</span> 덴노지/나카모즈방면/6정거장) → <strong>도부쓰엔마에역 하차(1번/5번)</strong> 또는 사카이스지선 에비스초역 하차 <span class="tip-pill tip-rose">타면 안 됨: 나카쓰/신오사카 종착 열차 탑승 금지</span> (쇼핑 짐이 많다면 우메다에서 바로 닛폰바시 숙소 복귀도 추천)', cost: 480, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      { id: 'd2-8', day: 'Day 3', time: '7:00 PM', category: '식사', title: '저녁 (신세카이 명물 쿠시카츠)', transport: '식사 · -', routeHtml: '다루마, 야에카츠 등 쿠시카츠 맛집 · 가벼운 2차로 나마비루 + 쿠시카츠 (현금 결제 위주 상점 많음)', cost: 10000, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      { id: 'd2-9', day: 'Day 3', time: '9:00 PM', category: '숙소', title: '니폰바시 아트호텔 복귀', transport: '도보/전철 · 8분/4분', routeHtml: '도부쓰엔마에역 또는 에비스초역(<span class="line-badge line-sakaisuji">사카이스지선(갈색)</span> 덴진바시스지로쿠초메/기타센리방면/1정거장(에비스초) 또는 2정거장(도부쓰엔마에역)) → <strong>닛폰바시역 하차</strong>(6번/10번출구 나와 도보 7-8분 / 도보 이동시 20분)', cost: 380, currency: 'JPY', prebooked: false, actual: '', checked: false },
       // DAY 4
       { id: 'd4-1', day: 'Day 4', time: '9:30 AM', category: '식사', title: '아침', transport: '식사 · -', routeHtml: '숙소 인근 조식 / 편의점', cost: 3000, currency: 'JPY', prebooked: false, actual: '', checked: false },
       { id: 'd4-2', day: 'Day 4', time: '10:30 AM', category: '이동', title: '나라공원 이동', transport: '전철/도보 · 40분/5분', routeHtml: '닛폰바시역(<span class="line-badge line-kintetsu">긴테쓰나라선</span> 긴테쓰나라방면/7정거장(쾌속급행)/10정거장(급행)) <span class="tip-pill tip-rose">타면 안 됨: 보통(완행) 탑승 금지 — 1시간 이상 소요! / 유료 특급 별도요금 주의</span> → <strong>긴테쓰나라역 하차(2번)</strong>/종착역이 긴테쓰나라(Kintetsu-Nara)인지 확인하고 탑승', cost: 1360, currency: 'JPY', prebooked: false, actual: '', checked: false },
@@ -939,17 +939,19 @@
       { id: 'mp-3', category: 'Day 1', name: '니폰바시 아트호텔', tag: '숙소', memo: '4박 연박 숙소 체크인', lat: 34.6669, lng: 135.5074 },
       { id: 'mp-4', category: 'Day 1', name: '신사이바시 & 도톤보리', tag: '저녁/쇼핑', memo: '첫날 쇼핑 및 리버크루즈', lat: 34.6716, lng: 135.5014 },
 
-      { id: 'mp-5', category: 'Day 2', name: '구로몬 시장', tag: '아침', memo: '길거리 음식 및 아침 식사', lat: 34.6655, lng: 135.5063 },
-      { id: 'mp-6', category: 'Day 2', name: '오사카 가이유칸 & 덴포잔', tag: '관광', memo: '해유관 관람 및 마켓플레이스 점심', lat: 34.6545, lng: 135.4290 },
-      { id: 'mp-7', category: 'Day 2', name: '우메다역 (한큐백화점·헵파이브·그랜드프론트)', tag: '쇼핑', memo: '우메다 일대 실내 쇼핑 (백화점·쇼핑몰)', lat: 34.7040, lng: 135.4983 },
-      { id: 'mp-20', category: 'Day 2', name: 'PLAZA 우메다 헵파이브점 (HEP FIVE 4F)', tag: '쇼핑', memo: 'HEP FIVE 4층 · 화장품·잡화 편집숍 · 매일 11:00~21:00', lat: 34.7040116, lng: 135.5004816, gmapUrl: 'https://maps.google.com/?cid=18330197137019453041' },
-      { id: 'mp-21', category: 'Day 2', name: '사루쇼쿠도 바루치카03점 (이노게이트 오사카 4F)', tag: '이른 저녁', memo: 'サル食堂 バルチカ03店 · 이노게이트 오사카 4층 · 톤텍 정식·오므라이스·갓파시루 인기(밥 리필) · 목 10:50~15:00 / 17:00~22:00', lat: 34.7020154, lng: 135.4936177, gmapUrl: 'https://maps.google.com/?cid=6444685967256456889' },
-      { id: 'mp-8', category: 'Day 2', name: '신세카이 (쿠시카츠)', tag: '저녁', memo: '다루마, 야에카츠 등 쿠시카츠 저녁', lat: 34.6525, lng: 135.5063 },
+      // Day 2 (2027-01-21 목 · 교토) — 스왑: 기존 Day 3 핀이동
+      { id: 'mp-9', category: 'Day 2', name: '아라시야마 (도게츠교·치쿠린)', tag: '관광', memo: '대나무숲 및 노노미야 신사 산책', lat: 35.0116, lng: 135.6777 },
+      { id: 'mp-10', category: 'Day 2', name: '기온거리 · 니넨자카 · 산넨자카', tag: '산책', memo: '가와라마치역 하차 후 도보 산책', lat: 35.0036, lng: 135.7751 },
+      { id: 'mp-11', category: 'Day 2', name: '기요미즈데라 (청수사)', tag: '관광', memo: '16:35경 하산 시작 권장', lat: 34.9949, lng: 135.7850 },
+      { id: 'mp-12', category: 'Day 2', name: '후시미이나리 신사', tag: '관광', memo: '게이한 준급/보통 이용 (특급 탑승금지)', lat: 34.9671, lng: 135.7727 },
 
-      { id: 'mp-9', category: 'Day 3', name: '아라시야마 (도게츠교·치쿠린)', tag: '관광', memo: '대나무숲 및 노노미야 신사 산책', lat: 35.0116, lng: 135.6777 },
-      { id: 'mp-10', category: 'Day 3', name: '기온거리 · 니넨자카 · 산넨자카', tag: '산책', memo: '가와라마치역 하차 후 도보 산책', lat: 35.0036, lng: 135.7751 },
-      { id: 'mp-11', category: 'Day 3', name: '기요미즈데라 (청수사)', tag: '관광', memo: '16:35경 하산 시작 권장', lat: 34.9949, lng: 135.7850 },
-      { id: 'mp-12', category: 'Day 3', name: '후시미이나리 신사', tag: '관광', memo: '게이한 준급/보통 이용 (특급 탑승금지)', lat: 34.9671, lng: 135.7727 },
+      // Day 3 (2027-01-22 금 · 가이유칸·우메다·신세카이) — 스왑: 기존 Day 2 핀이동
+      { id: 'mp-5', category: 'Day 3', name: '구로몬 시장', tag: '아침', memo: '길거리 음식 및 아침 식사', lat: 34.6655, lng: 135.5063 },
+      { id: 'mp-6', category: 'Day 3', name: '오사카 가이유칸 & 덴포잔', tag: '관광', memo: '해유관 관람 및 마켓플레이스 점심', lat: 34.6545, lng: 135.4290 },
+      { id: 'mp-7', category: 'Day 3', name: '우메다역 (한큐백화점·헵파이브·그랜드프론트)', tag: '쇼핑', memo: '우메다 일대 실내 쇼핑 (백화점·쇼핑몰)', lat: 34.7040, lng: 135.4983 },
+      { id: 'mp-20', category: 'Day 3', name: 'PLAZA 우메다 헵파이브점 (HEP FIVE 4F)', tag: '쇼핑', memo: 'HEP FIVE 4층 · 화장품·잡화 편집숍 · 매일 11:00~21:00', lat: 34.7040116, lng: 135.5004816, gmapUrl: 'https://maps.google.com/?cid=18330197137019453041' },
+      { id: 'mp-21', category: 'Day 3', name: '사루쇼쿠도 바루치카03점 (이노게이트 오사카 4F)', tag: '이른 저녁', memo: 'サル食堂 バルチカ03店 · 이노게이트 오사카 4층 · 톤텍 정식·오므라이스·갓파시루 인기(밥 리필) · 월~금 10:50~15:00 / 17:00~22:00', lat: 34.7020154, lng: 135.4936177, gmapUrl: 'https://maps.google.com/?cid=6444685967256456889' },
+      { id: 'mp-8', category: 'Day 3', name: '신세카이 (쿠시카츠)', tag: '저녁', memo: '다루마, 야에카츠 등 쿠시카츠 저녁', lat: 34.6525, lng: 135.5063 },
 
       { id: 'mp-13', category: 'Day 4', name: '긴테쓰 나라역', tag: '이동', memo: '쾌속급행/급행 탑승 (보통 탑승금지)', lat: 34.6841, lng: 135.8275 },
       { id: 'mp-14', category: 'Day 4', name: '도다이지 & 나라 사슴공원', tag: '관광', memo: '동대사 관람 후 산조도리 하산', lat: 34.6890, lng: 135.8398 },
@@ -976,7 +978,7 @@
        (DATA_VERSION을 올리면 MIGRATION_FIELDS 목록만큼 다시 적용,
         MIGRATION_NEW_IDS의 새 항목은 저장된 목록에 없으면 해당 위치에 추가)
        --------------------------------------------------------- */
-    const DATA_VERSION = 9;
+    const DATA_VERSION = 10;
     const DEFAULT_EXCHANGED_JPY = 102000;
     const MIGRATION_FIELDS = {
       schedule: {
@@ -985,17 +987,29 @@
         'd1-4': ['time', 'title', 'transport', 'routeHtml', 'cost'],
         'd1-5': ['time', 'transport', 'routeHtml'],
         'd1-2': ['routeHtml', 'cost'],
-        'd2-1': ['time'],
-        'd2-2': ['time'],
-        'd2-3': ['time'],
-        'd2-4': ['time'],
-        'd2-5': ['time'],
-        'd2-6': ['title', 'category', 'transport', 'routeHtml', 'time'],
-        'd2-6a': ['time'],
-        'd2-6b': ['cost'],
-        'd2-7': ['time'],
-        'd2-8': ['time', 'routeHtml'],
-        'd2-9': ['time'],
+        'd2-1': ['time', 'day'],
+        'd2-2': ['time', 'day'],
+        'd2-3': ['time', 'day'],
+        'd2-4': ['time', 'day'],
+        'd2-5': ['time', 'day'],
+        'd2-6': ['title', 'category', 'transport', 'routeHtml', 'time', 'day'],
+        'd2-6a': ['time', 'day'],
+        'd2-6b': ['cost', 'routeHtml', 'day'],
+        'd2-7': ['time', 'day'],
+        'd2-8': ['time', 'routeHtml', 'day'],
+        'd2-9': ['time', 'day'],
+        'd3-1': ['day'],
+        'd3-2': ['day'],
+        'd3-3': ['day'],
+        'd3-4': ['day'],
+        'd3-5': ['day'],
+        'd3-6': ['day'],
+        'd3-7': ['day'],
+        'd3-8': ['day'],
+        'd3-9': ['day'],
+        'd3-10': ['day'],
+        'd3-11': ['day'],
+        'd3-12': ['day'],
         'd4-1': ['time'],
         'd4-2': ['time'],
         'd4-3': ['time'],
@@ -1006,10 +1020,20 @@
         'p-4': ['name', 'note', 'checked'],
         'p-5': ['name', 'note'],
         'p-6': ['name', 'note'],
+        'p-8': ['note'],
         'p-10': ['name', 'qty', 'note', 'cost', 'currency']
       },
       pins: {
-        'mp-7': ['name', 'tag', 'memo']
+        'mp-5': ['category'],
+        'mp-6': ['category'],
+        'mp-7': ['name', 'tag', 'memo', 'category'],
+        'mp-8': ['category'],
+        'mp-9': ['category'],
+        'mp-10': ['category'],
+        'mp-11': ['category'],
+        'mp-12': ['category'],
+        'mp-20': ['category'],
+        'mp-21': ['category', 'memo']
       }
     };
     const MIGRATION_NEW_IDS = {
