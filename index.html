@@ -923,7 +923,7 @@
       { id: 'd4-5', day: 'Day 4', time: '2:00 PM', category: '기타', title: '나카타니도 (쑥떡 맛집)', transport: '도보 · 3분', routeHtml: '초고속 떡메치기로 유명한 쑥떡집', cost: 400, currency: 'JPY', prebooked: false, actual: '', checked: false },
       { id: 'd4-6', day: 'Day 4', time: '3:30 PM', category: '이동', title: '난바 야사카 신사 이동 (17시 마감)', transport: '전철/도보 · 40분/10분', routeHtml: '긴테쓰나라역(<span class="line-badge line-kintetsu">긴테쓰나라선</span> 오사카난바/아마가사키방면/7정거장(쾌속급행)/10정거장(급행)) <span class="tip-pill tip-rose">타면 안 됨: 보통(완행) 탑승 금지 — 1시간 이상 소요!</span> → <strong>종점 오사카난바역 하차 후 도보 10분</strong>', cost: 1360, currency: 'JPY', prebooked: false, actual: '', checked: false },
       { id: 'd4-7', day: 'Day 4', time: '4:40 PM', category: '쇼핑', title: '도톤보리 / 센니치마에', transport: '도보 · 15분', routeHtml: '난바 야사카 신사에서 도보 북상 → 난바 시내 산책, 돈키호테/빅카메라 쇼핑', cost: 10000, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      { id: 'd4-8', day: 'Day 4', time: '7:00 PM', category: '식사', title: '저녁', transport: '식사 · -', routeHtml: '야키니쿠 / 이자카야 / 스시 <span class="tip-pill tip-blue">주말 저녁이므로 구글맵·타베로그 사전 예약 권장</span>', cost: 10000, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      { id: 'd4-8', day: 'Day 4', time: '5:30 PM', category: '식사', title: '저녁 · 스시 사카바 사시스 난바워크점', transport: '도보 · 5분', routeHtml: 'すし酒場 さしす なんばウォーク店 · 예약 불가(현장 웨이팅) · 매일 11:00~22:00(LO 21:00) · 니혼바시/난바역 직결 지하상가 · 시그니처 참치 김말이(도로타쿠)/새우육회/등푸른생선 사시미/일본식 계란찜 <span class="tip-pill tip-blue">토요일 웨이팅·인기 메뉴 품절 피하려면 17:30~18:00 방문 권장</span>', cost: 10000, currency: 'JPY', prebooked: false, actual: '', checked: false },
       { id: 'd4-9', day: 'Day 4', time: '밤', category: '숙소', title: '니폰바시 아트호텔 복귀', transport: '도보 · 10분', routeHtml: '숙소 복귀 및 짐 정리', cost: 0, currency: 'JPY', prebooked: false, actual: '', checked: false },
       // DAY 5
       { id: 'd5-1', day: 'Day 5', time: '10:00 AM', category: '숙소', title: '체크아웃', transport: '도보 · -', routeHtml: '체크아웃 후 캐리어 지참하여 난카이 난바역 이동 → <strong>2·3층 코인락커 보관</strong> (호텔 재방문 동선 절약 / 호텔에서 무료로 맡길 수 있음)', cost: 0, currency: 'JPY', prebooked: false, actual: '', checked: false },
@@ -958,6 +958,7 @@
       { id: 'mp-14', category: 'Day 4', name: '도다이지 & 나라 사슴공원', tag: '관광', memo: '동대사 관람 후 산조도리 하산', lat: 34.6890, lng: 135.8398 },
       { id: 'mp-15', category: 'Day 4', name: '나카타니도 (쑥떡 맛집)', tag: '간식', memo: '산조도리 초고속 떡메치기 쑥떡', lat: 34.6820, lng: 135.8295 },
       { id: 'mp-16', category: 'Day 4', name: '난바 야사카 신사 (17시 마감)', tag: '관광', memo: '사자머리 신사 관람 후 도톤보리 북상', lat: 34.6617, lng: 135.4966 },
+      { id: 'mp-22', category: 'Day 4', name: '스시 사카바 사시스 난바워크점', tag: '저녁', memo: 'すし酒場 さしす なんばウォーク店 · 예약 불가(현장 웨이팅) · 매일 11:00~22:00(LO 21:00) · 토요일 17:30~18:00 방문 추천 · 니혼바시/난바역 직결', lat: 34.6669629, lng: 135.5051421, gmapUrl: 'https://maps.google.com/?cid=17374332037517770750' },
 
       { id: 'mp-17', category: 'Day 5', name: '난카이 난바역 (코인락커)', tag: '보관', memo: '2·3층 코인락커 짐 보관', lat: 34.6644, lng: 135.5015 },
       { id: 'mp-18', category: 'Day 5', name: '난바 파크스 · 난바 시티 · 다카시마야', tag: '점심/쇼핑', memo: '12:20까지 코인락커 짐 회수', lat: 34.6615, lng: 135.5019 },
@@ -979,7 +980,7 @@
        (DATA_VERSION을 올리면 MIGRATION_FIELDS 목록만큼 다시 적용,
         MIGRATION_NEW_IDS의 새 항목은 저장된 목록에 없으면 해당 위치에 추가)
        --------------------------------------------------------- */
-    const DATA_VERSION = 11;
+    const DATA_VERSION = 12;
     const DEFAULT_EXCHANGED_JPY = 102000;
     const MIGRATION_FIELDS = {
       schedule: {
@@ -1015,7 +1016,8 @@
         'd4-2': ['time'],
         'd4-3': ['time'],
         'd4-4': ['time'],
-        'd4-5': ['time']
+        'd4-5': ['time'],
+        'd4-8': ['time', 'title', 'transport', 'routeHtml']
       },
       packing: {
         'p-4': ['name', 'note', 'checked'],
@@ -1039,7 +1041,7 @@
     };
     const MIGRATION_NEW_IDS = {
       schedule: ['d2-6a', 'd2-6b'],
-      pins: ['mp-20', 'mp-21'],
+      pins: ['mp-20', 'mp-21', 'mp-22'],
       packing: ['p-22']
     };
 
@@ -2990,7 +2992,7 @@
       'd4-5': '中谷堂',
       'd4-6': '難波八阪神社',
       'd4-7': '道頓堀',
-      'd4-8': 'なんば',
+      'd4-8': 'https://maps.google.com/?cid=17374332037517770750',
       'd4-9': '日本橋アートホテル 大阪',
       'd5-1': '日本橋アートホテル 大阪',
       'd5-2': 'なんばパークス',
