@@ -927,8 +927,8 @@
       { id: 'd4-9', day: 'Day 4', time: '밤', category: '숙소', title: '니폰바시 아트호텔 복귀', transport: '도보 · 10분', routeHtml: '숙소 복귀 및 짐 정리', cost: 0, currency: 'JPY', prebooked: false, actual: '', checked: false },
       // DAY 5
       { id: 'd5-1', day: 'Day 5', time: '10:00 AM', category: '숙소', title: '체크아웃', transport: '도보 · -', routeHtml: '체크아웃 후 캐리어 지참하여 난카이 난바역 이동 → <strong>2·3층 코인락커 보관</strong> (호텔 재방문 동선 절약 / 호텔에서 무료로 맡길 수 있음)', cost: 0, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      { id: 'd5-2', day: 'Day 5', time: '11:00 AM', category: '식사', title: '점심 및 마무리 쇼핑', transport: '도보 · -', routeHtml: '난바 파크스 / 난바 시티 / 다카시마야 백화점 점심 및 기념품 마무리 쇼핑 <span class="tip-pill tip-amber">12:20까지 코인락커 짐 회수</span>', cost: 5000, currency: 'JPY', prebooked: false, actual: '', checked: false },
-      { id: 'd5-3', day: 'Day 5', time: '12:40 PM', category: '이동', title: '간사이공항 T1 출발', transport: '라피트 · 40분', routeHtml: '난카이난바역(3층북쪽개찰구)(<span class="line-badge line-nankai">난카이 공항선/라피트</span> 간사이공항방면/6정거장) → <strong>간사이공항역 하차</strong> / 난카이 난바역 2층 또는 3층 티켓 카운터/발권기에서 실물 좌석 지정권으로 교환 <span class="tip-pill tip-rose">타면 안 됨: 일반 공항급행 열차 탑승 주의</span>', cost: 24000, currency: 'KRW', prebooked: true, actual: '', checked: false },
+      { id: 'd5-2', day: 'Day 5', time: '11:00 AM', category: '식사', title: '점심 및 마무리 쇼핑', transport: '도보 · -', routeHtml: '난바 파크스 / 난바 시티 / 다카시마야 백화점 점심 및 기념품 마무리 쇼핑 <span class="tip-pill tip-amber">11:50까지 코인락커 짐 회수 → 12:05 라피트 탑승</span>', cost: 5000, currency: 'JPY', prebooked: false, actual: '', checked: false },
+      { id: 'd5-3', day: 'Day 5', time: '12:05 PM', category: '이동', title: '난카이 라피트 Rapi:tα21호 (간사이공항 T1행)', transport: '라피트 · 약 36분', routeHtml: '<strong>난카이 공식 디지털 티켓 · 슈퍼시트 2인 예매 완료</strong> — 난카이난바역(3층 북쪽 개찰구)(<span class="line-badge line-nankai">난카이 공항선/라피트</span> 간사이공항방면) → <strong>Rapi:tα21호 12:05 난카이난바역 출발 → 12:41 간사이공항역(T1) 도착</strong> <span class="tip-pill tip-green">슈퍼시트 5호차 05·06번 (2인 나란히)</span> <span class="tip-pill tip-rose">타면 안 됨: 일반 공항급행 열차 탑승 주의</span> / 당일 04시 이후 난카이 디지털 티켓(Google 로그인 → 구매한 티켓 → 이용 시작하기) 실시간 QR 스와이프로 2인 통과 <span class="tip-pill tip-amber">스크린샷 불가 · 다크모드 끄기</span> / 15:40 에어부산 BX332 출발 약 3시간 전 도착 <span class="tip-pill tip-blue">사후 면세 환급 여유</span>', cost: 24000, currency: 'KRW', prebooked: true, actual: '', checked: false },
       { id: 'd5-4', day: 'Day 5', time: '3:40 PM', category: '이동', title: '간사이공항 T1 출국', transport: '-', routeHtml: '면세점 구경 및 탑승 수속', cost: 0, currency: 'JPY', prebooked: false, actual: '', checked: false },
       { id: 'd5-5', day: 'Day 5', time: '6:05 PM', category: '이동', title: '한국 도착', transport: '항공 · 2시간25분', routeHtml: '인천국제공항 도착 후 귀가', cost: 0, currency: 'JPY', prebooked: false, actual: '', checked: false }
     ];
@@ -980,7 +980,7 @@
        (DATA_VERSION을 올리면 MIGRATION_FIELDS 목록만큼 다시 적용,
         MIGRATION_NEW_IDS의 새 항목은 저장된 목록에 없으면 해당 위치에 추가)
        --------------------------------------------------------- */
-    const DATA_VERSION = 12;
+    const DATA_VERSION = 13;
     const DEFAULT_EXCHANGED_JPY = 102000;
     const MIGRATION_FIELDS = {
       schedule: {
@@ -1017,7 +1017,9 @@
         'd4-3': ['time'],
         'd4-4': ['time'],
         'd4-5': ['time'],
-        'd4-8': ['time', 'title', 'transport', 'routeHtml']
+        'd4-8': ['time', 'title', 'transport', 'routeHtml'],
+        'd5-2': ['routeHtml'],
+        'd5-3': ['time', 'title', 'transport', 'routeHtml']
       },
       packing: {
         'p-4': ['name', 'note', 'checked'],
